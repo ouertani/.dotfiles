@@ -61,3 +61,7 @@ keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
 
 keymap.set("n", "<Leader>p", '"_dp', opts)
 keymap.set("v", "<Leader>p", '"_dp', opts)
+-- Press 'gss' in normal mode to wrap the inner word in double quotes
+vim.keymap.set("n", "gss", 'gsaiw"', { remap = true, desc = "Surround inner word with double quotes" })
+
+vim.keymap.set("i", "jj", "<Esc>", { desc = "Exit insert mode", noremap = false })
