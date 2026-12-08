@@ -1,98 +1,43 @@
--- Blink.cmp completion engine + native vim.snippet
+-- ============================================================================
+--  plugins/completion.lua — blink.cmp (the modern replacement for nvim-cmp)
+--
+--  blink.cmp pulls LSP + path + snippets + buffer suggestions into a single,
+--  fast popup menu. Snippet expansion (LSP snippet items, placeholder jumps)
+--  uses Neovim's built-in vim.snippet via blink's default preset — LuaSnip
+--  was removed because no user snippet library is loaded.
+-- ============================================================================
 
+-- --- Completion UI ----------------------------------------------------------
 require("blink.cmp").setup({
-	keymap = {
-		preset = "default",
-		["<Tab>"] = { "snippet_forward", "fallback" },
-		["<S-Tab>"] = { "snippet_backward", "fallback" },
-		-- ['<CR>'] = { 'accept', 'fallback' },
-	},
-
-	appearance = {
-		nerd_font_variant = "mono",
-		kind_icons = {
-			Text = "󰉿",
-			Method = "󰆧",
-			Function = "󰊕",
-			Constructor = "",
-			Field = "󰜢",
-			Variable = "󰀫",
-			Class = "󰠱",
-			Interface = "",
-			Module = "",
-			Property = "󰜢",
-			Unit = "󰑭",
-			Value = "󰎠",
-			Enum = "",
-			Keyword = "󰌋",
-			Snippet = "",
-			Color = "󰏘",
-			File = "󰈙",
-			Reference = "󰈇",
-			Folder = "󰉋",
-			EnumMember = "",
-			Constant = "󰏿",
-			Struct = "󰙅",
-			Event = "",
-			Operator = "󰆕",
-			TypeParameter = "",
-		},
-	},
-
-	completion = {
-		ghost_text = {
-			enabled = true,
-			show_without_selection = true,
-		},
-		documentation = {
-			auto_show = true,
-			auto_show_delay_ms = 500,
-			window = {
-				border = "rounded",
-				-- unset on purpose: blink's default maps BlinkCmpDoc* and keeps Search:None
-				winblend = 12,
-				scrollbar = true,
-				max_width = 80,
-				max_height = 20,
-			},
-		},
-		menu = {
-			border = "rounded",
-			-- unset on purpose: blink's default maps BlinkCmpMenu* and keeps Search:None
-			winblend = 12,
-			max_height = 15,
-			scrolloff = 2,
-			scrollbar = false,
-			draw = {
-				treesitter = { "lsp" },
-				columns = {
-					{ "kind_icon", "label", gap = 1 },
-					{ "label_description", gap = 1 },
-					{ "source_name" },
-				},
-			},
-		},
-	},
-
-	sources = {
-		default = { "lsp", "path", "snippets", "buffer", "dbee" },
-		per_filetype = {
-			lua = { "lazydev", "lsp", "path", "snippets", "buffer" },
-		},
-		providers = {
-			lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
-			dbee = { name = "DBee", module = "plugins.dbee_completion" },
-		},
-	},
-
-	snippets = { preset = "default" },
-
-	fuzzy = {
-		implementation = "prefer_rust",
-		sorts = { "exact", "score", "sort_text", "label" },
-	},
-
-	signature = {
-		enabled = false,
-	},
+  keymap = {
+    -- `enter` preset wires <CR> → accept. Then we override <Tab>/<S-Tab> so
+    -- they cycle the completion menu when it's open, fall back to snippet
+    -- jumps inside a snippet, and finally fall through to a literal Tab.
+    preset    = "enter",
+    ["<Tab>"]   = { "select_next", "snippet_forward",  "fallback" },
+    ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+  },
+  appearance = {
+    -- Switch to "normal" if your font is "Nerd Font" (not "Nerd Font Mono")
+    nerd_font_variant = "mono",
+  },
+  completion = {
+    accept         = { auto_brackets = { enabled = true } },
+    documentation  = { auto_show = true, auto_show_delay_ms = 200 },
+    ghost_text     = { enabled = false },
+    menu = {
+      draw = { treesitter = { "lsp" } },  -- highlight snippet bodies with treesitter
+    },
+  },
+  sources = {
+    default = { "lsp", "path", "snippets", "buffer" },
+  },
+  -- Prefer the Rust matcher (~6x faster) and let blink download a prebuilt
+  -- binary on first run. Falls back to the Lua matcher if the download fails
+  -- or the platform isn't supported.
+  fuzzy = {
+    implementation    = "prefer_rust_with_warning",
+    prebuilt_binaries = { download = true },
+  },
+  signature = { enabled = true },
 })

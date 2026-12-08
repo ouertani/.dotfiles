@@ -1,51 +1,45 @@
--- =============================================================================
--- Neovim 0.12+ configuration using vim.pack + core.pack loading engine
--- =============================================================================
+-- ============================================================================
+--  DreamNvim — ported to Neovim 0.12+ and vim.pack
+--  Original: https://github.com/dreamsofcode-io/DreamNvim
+--
+--  Entry point. Keep this file tiny: set the leader first, then hand off
+--  to modules under lua/config and lua/plugins.
+-- ============================================================================
 
--- Enable the new Lua loader for faster startup
-if vim.loader then
-  vim.loader.enable()
+-- Enable Neovim's Lua bytecode cache. Must run before any require() so cached
+-- modules (config.*, plugins.*) hit the cache on this run, not the next one.
+vim.loader.enable()
+
+-- Leader must be set BEFORE any plugin loads, because plugins bind to whatever
+-- the leader is at their load time.
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+-- Prepend Mason's bin directory to $PATH so any LSP server / formatter Mason
+-- installs becomes discoverable to Neovim (via vim.fn.executable) without a
+-- shell restart. Keep this early — before any plugin tries to spawn a server.
+do
+	local is_windows = vim.uv.os_uname().sysname == "Windows_NT"
+	local sep = is_windows and ";" or ":"
+	vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin" .. sep .. vim.env.PATH
 end
 
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
+-- DreamNvim ships a .templ filetype binding (Go templ). Keep it, but via the
+-- modern vim.filetype.add API rather than an autocmd.
+vim.filetype.add({
+	extension = {
+		templ = "templ",
+		svelte = "svelte",
+	},
+})
 
--- Mason's setup() prepends its bin dir to PATH, but setup is deferred and LSP
--- clients can start first. Prepend the same directory cheaply so Mason-installed
--- servers resolve on GUI/non-zsh launches too.
-local mason_bin = vim.fs.joinpath(vim.fn.stdpath('data'), 'mason', 'bin')
-if vim.fn.isdirectory(mason_bin) == 1 then
-  local sep = package.config:sub(1, 1) == '\\' and ';' or ':'
-  local path = vim.env.PATH or ''
-  local already_present = false
-  for entry in path:gmatch('[^' .. sep .. ']+') do
-    if entry == mason_bin then
-      already_present = true
-      break
-    end
-  end
-  if not already_present then
-    vim.env.PATH = path == '' and mason_bin or (mason_bin .. sep .. path)
-  end
-end
-
--- Disable built-in plugins we don't need
-local disabled_built_ins = {
-  'netrw', 'netrwPlugin', 'netrwSettings', 'netrwFileHandlers',
-  'gzip', 'zip', 'zipPlugin', 'tar', 'tarPlugin',
-  'getscript', 'getscriptPlugin', 'vimball', 'vimballPlugin',
-  '2html_plugin', 'logipat', 'rrhelper', 'spellfile_plugin', 'matchit',
-}
-for _, plugin in ipairs(disabled_built_ins) do
-  vim.g['loaded_' .. plugin] = 1
-end
-
--- Core settings
-require('core.options')
-require('core.keymaps')
-require('core.autocmds')
-
--- Plugin declarations (vim.pack.add with load = no-op) + loading engine setup.
--- require('plugins') does everything: installs plugins, registers the declarative
--- loading rules, and sets up autocmds / keymaps / deferred loaders.
-require('plugins')
+-- Load pieces in a deterministic order:
+--   1. options  — must be set before UI-visible things render
+--   2. pack     — downloads / activates plugins
+--   3. plugins  — calls each plugin's setup()
+--   4. keymaps  — non-plugin keymaps (plugin keymaps live with their plugin)
+--   5. autocmds — non-plugin autocmds
+require("config.options")
+require("config.pack")
+require("config.keymaps")
+require("config.autocmds")
