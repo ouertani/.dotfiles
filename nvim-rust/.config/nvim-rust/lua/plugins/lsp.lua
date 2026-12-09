@@ -107,7 +107,8 @@ local wanted = {
   html           = "vscode-html-language-server",
   cssls          = "vscode-css-language-server",
   tailwindcss    = "tailwindcss-language-server",
-  rust_analyzer  = "rust-analyzer",
+  -- rust_analyzer is intentionally absent: rustaceanvim starts and owns it
+  -- (plugins/rust.lua). Enabling it here too would attach two clients.
   gopls          = "gopls",
   templ          = "templ",       -- Go templ (matches DreamNvim's filetype)
   clangd         = "clangd",

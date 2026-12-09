@@ -18,11 +18,12 @@ lua/config/
   keymaps.lua             Non-plugin keymaps only
   autocmds.lua            Non-plugin autocmds (yank-highlight, q-to-close, last-cursor, PackChanged, …)
 lua/plugins/
-  colorscheme.lua         catppuccin (MUST load first — others read its highlights)
+  colorscheme.lua         gruvbox-material / catppuccin / rose-pine / nord / tokyonight / kanagawa — pick with <leader>fc, persisted to stdpath("state")/colorscheme; MUST load first
   treesitter.lua          nvim-treesitter (main) + ts-autotag + treesitter-context + textobjects
   telescope.lua           telescope + fzf-native
   completion.lua          blink.cmp — vim.snippet for snippets (MUST load before lsp.lua)
   lsp.lua                 mason + vim.lsp.config/enable (pulls blink capabilities)
+  rust.lua                rustaceanvim — owns rust-analyzer (NOT in lsp.lua's `wanted`); Rust <leader>l* keys
   copilot.lua             github/copilot.vim — <M-Tab> accepts (blink owns <Tab>)
   tree.lua                nvim-tree (file explorer)
   git.lua                 gitsigns (gutter + hunks)

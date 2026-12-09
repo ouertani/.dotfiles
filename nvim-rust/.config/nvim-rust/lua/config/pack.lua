@@ -23,7 +23,13 @@
 --   * telescope pins to the 0.1.x line (latest stable release stream).
 vim.pack.add({
   -- ------ Theme -------------------------------------------------------------
-  "https://github.com/catppuccin/nvim",
+  "https://github.com/sainnhe/gruvbox-material",     -- active theme (see plugins/colorscheme.lua)
+  "https://github.com/catppuccin/nvim",              -- alternative theme
+  "https://github.com/ellisonleao/gruvbox.nvim",     -- `gruvbox` (Lua port; gruvbox-material is separate)
+  { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+  "https://github.com/gbprod/nord.nvim",
+  "https://github.com/folke/tokyonight.nvim",
+  "https://github.com/rebelot/kanagawa.nvim",
 
   -- ------ Core libraries ---------------------------------------------------
   "https://github.com/nvim-lua/plenary.nvim",
@@ -49,6 +55,9 @@ vim.pack.add({
   "https://github.com/mason-org/mason.nvim",
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/b0o/schemastore.nvim",          -- JSON/YAML schemas
+  -- rustaceanvim owns rust-analyzer (see plugins/rust.lua). Pinned to the
+  -- major release line: it ships breaking changes only on major bumps.
+  { src = "https://github.com/mrcjkb/rustaceanvim", version = vim.version.range("9") },
 
   -- ------ Completion & snippets --------------------------------------------
   -- blink.cmp replaces the nvim-cmp/cmp-nvim-lsp/cmp-buffer/cmp-path stack
@@ -85,6 +94,7 @@ vim.pack.add({
 
   -- ------ Formatter (replaces null-ls for format-on-save) ------------------
   "https://github.com/stevearc/conform.nvim",
+  "https://github.com/okuuva/auto-save.nvim",      -- fork of pocco81's; fixes undo/format bugs
 
   -- ------ Terminal / tmux interop -----------------------------------------
   "https://github.com/christoomey/vim-tmux-navigator",
@@ -110,6 +120,7 @@ safe_require("treesitter")
 safe_require("telescope")
 safe_require("completion")    -- blink.cmp — before LSP
 safe_require("lsp")           -- uses blink.cmp capabilities
+safe_require("rust")          -- rustaceanvim (rust-analyzer); after blink
 safe_require("copilot")
 safe_require("tree")
 safe_require("git")
@@ -120,4 +131,5 @@ safe_require("dropbar")
 safe_require("highlight_colors")
 safe_require("grug_far")
 safe_require("misc")
+safe_require("autosave")      -- after misc (conform) so format-on-save runs on autosave
 safe_require("toggleterm")
