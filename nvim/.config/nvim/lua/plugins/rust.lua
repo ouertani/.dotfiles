@@ -6,23 +6,14 @@ return {
         default_settings = {
           ["rust-analyzer"] = {
             cargo = {
-              buildScripts = { enable = false },
-              allFeatures = true,
               -- Isolate rust-analyzer builds from terminal cargo commands to prevent file lock contention
               targetDir = "target/rust-analyzer",
             },
             check = {
-              workspace = false, -- Stops checking the entire workspace at once
+              workspace = false, -- Only check the current package, not the whole workspace
             },
-            -- checkOnSave = {
-            --   command = "check",
-            -- },
+            -- No cargo check on save: compiler errors (e.g. borrow checker) only show up in the terminal
             checkOnSave = false,
-            procMacro = { enable = true },
-            files = {
-              -- Prevent file watchers from scanning large build artifacts
-              excludeDirs = { "target", ".git", ".cargo" },
-            },
           },
         },
       },

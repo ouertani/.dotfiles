@@ -150,8 +150,8 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      -- colorscheme = "catppuccin-latte",
-      colorscheme = "gruvbox-material",
+      colorscheme = "catppuccin-latte",
+      -- colorscheme = "gruvbox-material",
     },
   },
 }
