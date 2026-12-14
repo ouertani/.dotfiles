@@ -2,12 +2,13 @@
 -- modules used here (terminal, lazygit, toggle, bufdelete, rename, gitbrowse, zen) need no setup,
 -- see remap.lua. Dashboard pickers go through telescope.
 
+-- every line has the same width (trailing spaces), so the lines stay aligned when centered
 local header = [[
-   _____ ___
-  / ___// (_)___ ___
+   _____ ___         
+  / ___// (_)___ ___ 
   \__ \/ / / __ `__ \
  ___/ / / / / / / / /
-/____/_/_/_/ /_/ /_/]]
+/____/_/_/_/ /_/ /_/ ]]
 
 -- Like LazyVim's "startup" section, which only works with lazy.nvim
 local function startup()
