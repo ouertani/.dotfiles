@@ -196,7 +196,7 @@
       "src": "https://github.com/rose-pine/neovim"
     },
     "rustaceanvim": {
-      "rev": "280c3eceb0c37987fa72bbc3aa74665839480a6b",
+      "rev": "34343f34d33f84bde42be24415f43f872a2b371b",
       "src": "https://github.com/mrcjkb/rustaceanvim"
     },
     "schemastore.nvim": {
