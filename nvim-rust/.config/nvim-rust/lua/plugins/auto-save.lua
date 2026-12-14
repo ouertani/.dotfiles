@@ -38,7 +38,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.api.nvim_exec_autocmds("User", { pattern = "TelescopePromptEnter" })
 		vim.api.nvim_create_autocmd("BufLeave", {
 			group = group,
-			buffer = ev.buf,
+			buf = ev.buf,
 			once = true,
 			callback = function()
 				vim.api.nvim_exec_autocmds("User", { pattern = "TelescopePromptLeave" })

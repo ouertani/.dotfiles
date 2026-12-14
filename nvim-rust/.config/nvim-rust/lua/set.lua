@@ -32,6 +32,10 @@ vim.opt.grepprg = "rg --vimgrep --no-heading --smart-case"
 vim.opt.grepformat = "%f:%l:%c:%m"
 
 vim.opt.winborder = "rounded"
+-- 0.12: rounded border on Neovim's own popup menu too (e.g. command-line completion)
+vim.opt.pumborder = "rounded"
+-- 0.13: no "1 change; before #12..." message on each undo / redo
+vim.opt.shortmess:append("u")
 -- 0.13: preview window commands (:pedit, :ptag, ...) open in a float (border from 'winborder')
 vim.opt.previewpopup = "height:15,width:80"
 -- 0.13: ephemeral messages in the ui2 msg window (see init.lua) stay 4s, `g<` shows them all
@@ -40,7 +44,9 @@ vim.opt.messagesopt = "hit-enter,history:500,timeout:4000"
 -- other lines (<leader>ul switches back to virtual text only).
 vim.diagnostic.config({
 	virtual_text = { current_line = false },
-	virtual_lines = { current_line = true },
+	-- 0.13 overflow: wrap long messages even when 'wrap' is off (the default "auto" only wraps
+	-- with 'wrap' on, and scrolls horizontally otherwise)
+	virtual_lines = { current_line = true, overflow = "wrap" },
 })
 -- current_line diagnostics, CursorHold and swap writes wait for this (default 4000 ms)
 vim.opt.updatetime = 250

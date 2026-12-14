@@ -67,10 +67,11 @@ vim.api.nvim_create_autocmd("FileType", {
 		if not pcall(vim.treesitter.start, ev.buf) then
 			return
 		end
-		vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		-- 0.13: expr options take Lua functions (called without arguments, line in v:lnum)
+		vim.bo[ev.buf].indentexpr = require("nvim-treesitter").indentexpr
 		-- treesitter folding (window-local options, set on the window showing the buffer)
 		vim.wo[0][0].foldmethod = "expr"
-		vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+		vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
 		-- keep regex highlighting along treesitter for markdown
 		if ev.match == "markdown" or ev.match == "mdx" then
 			vim.bo[ev.buf].syntax = "on"

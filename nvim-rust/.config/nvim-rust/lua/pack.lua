@@ -71,7 +71,6 @@ vim.pack.add({
 	gh("ggandor/flit.nvim"),
 	gh("kylechui/nvim-surround"),
 	gh("m4xshen/hardtime.nvim"),
-	gh("mbbill/undotree"),
 	gh("okuuva/auto-save.nvim"),
 
 	-- AI
@@ -129,7 +128,7 @@ for _, name in ipairs({
 	"leap",
 	"surround",
 	"hardtime",
-	"undotree",
+	"undotree", -- built-in (nvim.undotree)
 	"auto-save",
 	"claudecode",
 	"lspconfig",

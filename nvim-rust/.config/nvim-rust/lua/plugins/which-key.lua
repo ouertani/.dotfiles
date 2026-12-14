@@ -15,7 +15,7 @@ require("which-key").setup({
 			{ "<leader>g", group = "git" },
 			{ "<leader>gh", group = "hunks" },
 			{ "<leader>l", group = "launch (terminal apps)", icon = { icon = " ", color = "green" } },
-			{ "<leader>q", group = "quit/session" },
+			{ "<leader>q", group = "quit" },
 			{ "<leader>s", group = "search" },
 			{ "<leader>t", group = "test" },
 			{ "<leader>u", group = "ui" },

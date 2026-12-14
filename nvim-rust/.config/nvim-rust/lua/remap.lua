@@ -148,7 +148,7 @@ Snacks.toggle
 		end,
 		set = function(state)
 			vim.diagnostic.config({
-				virtual_lines = state and { current_line = true } or false,
+				virtual_lines = state and { current_line = true, overflow = "wrap" } or false,
 				virtual_text = state and { current_line = false } or true,
 			})
 		end,
