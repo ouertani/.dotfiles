@@ -3,6 +3,20 @@
 -- messages go to the "msg" window (ephemeral, bottom right). `g<` opens the message pager.
 -- Enabled first, so messages from the plugins installation already use it.
 vim.o.cmdheight = 0
+
+-- The msg window (bottom right, e.g. "AutoSaved"): just the text, without a border or a
+-- background of its own (the editor's background shows through). ui2 fires FileType "msg" with
+-- the window as context to let us restyle it.
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("UserMsgWindow", {}),
+	pattern = "msg",
+	callback = function()
+		vim.api.nvim_win_set_config(0, { border = "none" })
+		-- keep ui2's own settings (no search highlight in messages)
+		vim.wo.winhighlight = "Search:,CurSearch:,IncSearch:,NormalFloat:Normal"
+	end,
+})
+
 require("vim._core.ui2").enable({
 	msg = {
 		targets = "msg",
