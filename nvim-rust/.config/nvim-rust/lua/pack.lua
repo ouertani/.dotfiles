@@ -63,6 +63,8 @@ vim.pack.add({
 
 	-- editing
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
+	{ src = gh("nvim-treesitter/nvim-treesitter-textobjects"), version = "main" },
+	gh("nvim-mini/mini.ai"),
 	-- release tags ship the prebuilt Rust fuzzy matcher (no cargo build needed)
 	{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
 	gh("rafamadriz/friendly-snippets"),
@@ -121,6 +123,7 @@ for _, name in ipairs({
 	"neoscroll",
 	"showkeys",
 	"treesitter",
+	"mini-ai",
 	"blink",
 	"leap",
 	"surround",

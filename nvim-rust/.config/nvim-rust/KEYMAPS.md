@@ -319,6 +319,30 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `zq{motion}`                  | n       | Add cursors at every target of the motion            |
 | `gQ`                          | n       | Restore the previous cursors                         |
 
+## Text objects (mini.ai)
+
+After an operator (`y`, `d`, `c`, `v`...): `a{obj}` around, `i{obj}` inside, e.g. `yig` copy the
+whole file, `daf` delete a function, `cio` change a block, `dia` delete an argument. `an{obj}` /
+`al{obj}` use the next / last one. `f`, `c` and `o` come from treesitter (nvim-treesitter-textobjects).
+
+| Object | Description                                    |
+| ------ | ---------------------------------------------- |
+| `g`    | Whole file (`ig` without the blank lines around) |
+| `f`    | Function                                       |
+| `c`    | Class / struct / impl                          |
+| `o`    | Block, conditional, loop                       |
+| `a`    | Argument                                       |
+| `u`    | Function call                                  |
+| `U`    | Function call, name without dot                |
+| `t`    | HTML / XML tag                                 |
+| `q`    | Any quote `` ` `` `"` `'`                      |
+| `b`    | Any bracket `)` `]` `}`                        |
+| `d`    | Digits                                         |
+| `e`    | Part of a CamelCase / snake_case word          |
+| `(` `[` `{` `<` `"` `'` | That pair                    |
+
+Built into Neovim 0.13: `al` whole buffer, `il` current line without leading / trailing spaces.
+
 ## Navigation
 
 | Keys                          | Mode | Description                                      |
@@ -333,6 +357,9 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `]q` / `[q`                   | n    | Next / previous Trouble or quickfix item         |
 | `]h` / `[h`, `]H` / `[H`      | n    | Next / previous hunk, last / first hunk *(git-tracked files)* |
 | `ih`                          | o, x | Select the hunk (text object)                    |
+| `]f` / `[f`, `]F` / `[F`      | n, x, o | Next / previous function start, end (treesitter) |
+| `]c` / `[c`, `]C` / `[C`      | n, x, o | Next / previous class start, end (in diff mode: next / previous change) |
+| `]a` / `[a`, `]A` / `[A`      | n, x, o | Next / previous argument start, end              |
 | `<C-/>`                       | n, t | Toggle the floating terminal                     |
 | `<C-w><Space>`                | n    | Window "hydra" mode (which-key)                  |
 

@@ -80,6 +80,45 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Jump between functions, classes and arguments, like LazyVim (nvim-treesitter-textobjects):
+-- ]f [f / ]F [F function start / end, ]c [c / ]C [C class, ]a [a / ]A [A argument. In diff mode,
+-- ]c [c keep their meaning (next / previous change). The text objects (af, if...) are mini.ai's.
+require("nvim-treesitter-textobjects").setup({ move = { set_jumps = true } })
+
+local moves = {
+	goto_next_start = { ["]f"] = "@function.outer", ["]c"] = "@class.outer", ["]a"] = "@parameter.inner" },
+	goto_next_end = { ["]F"] = "@function.outer", ["]C"] = "@class.outer", ["]A"] = "@parameter.inner" },
+	goto_previous_start = { ["[f"] = "@function.outer", ["[c"] = "@class.outer", ["[a"] = "@parameter.inner" },
+	goto_previous_end = { ["[F"] = "@function.outer", ["[C"] = "@class.outer", ["[A"] = "@parameter.inner" },
+}
+
+vim.api.nvim_create_autocmd("FileType", {
+	group = group,
+	callback = function(ev)
+		local lang = vim.treesitter.language.get_lang(ev.match)
+		if not lang or not pcall(vim.treesitter.query.get, lang, "textobjects") then
+			return
+		end
+		if not vim.treesitter.query.get(lang, "textobjects") then
+			return
+		end
+		for method, keys in pairs(moves) do
+			for key, query in pairs(keys) do
+				local name = query:gsub("@", ""):gsub("%..*", "")
+				name = name:sub(1, 1):upper() .. name:sub(2)
+				local where = method:match("next") and "Next" or "Prev"
+				local edge = method:match("start") and "Start" or "End"
+				vim.keymap.set({ "n", "x", "o" }, key, function()
+					if vim.wo.diff and key:find("[cC]") then
+						return vim.cmd("normal! " .. key)
+					end
+					require("nvim-treesitter-textobjects.move")[method](query, "textobjects")
+				end, { buffer = ev.buf, desc = ("%s %s %s"):format(where, name, edge), silent = true })
+			end
+		end
+	end,
+})
+
 -- buffers shown in a window after their FileType event (loaded in the background, or a new split)
 vim.api.nvim_create_autocmd("BufWinEnter", {
 	group = group,

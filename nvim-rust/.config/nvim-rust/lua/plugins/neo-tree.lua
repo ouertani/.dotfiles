@@ -4,18 +4,21 @@ local root = require("util").root
 
 require("neo-tree").setup({
 	sources = { "filesystem", "buffers", "git_status" },
+	-- add / rename / delete prompts on the command line at the bottom (vim.ui.input), not in a
+	-- bordered popup
+	use_popups_for_input = false,
 	open_files_do_not_replace_types = { "terminal", "Trouble", "trouble", "qf", "Outline" },
 	filesystem = {
 		bind_to_cwd = false,
 		follow_current_file = { enabled = true },
 		use_libuv_file_watcher = true,
-		-- `:e <dir>` shows the directory in the tree on the right (the only tree, not a second one
+		-- `:e <dir>` shows the directory in the tree on the left (the only tree, not a second one
 		-- in the current window); `nvim <dir>` shows the dashboard, see init.lua
 		hijack_netrw_behavior = "open_default",
 	},
 	window = {
-		-- on the right of the screen (LazyVim: left)
-		position = "right",
+		-- on the left of the screen, like LazyVim
+		position = "left",
 		mappings = {
 			["l"] = "open",
 			["h"] = "close_node",
