@@ -42,7 +42,8 @@ if vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
 	vim.g.dashboard_on_start = true
 end
 
--- files loaded from ~/.config/nvim/lua folder
+-- files loaded from ~/.config/nvim-rust/lua: options first (like LazyVim), then the plugins, then
+-- the keymaps (they use Snacks)
+require("options")
 require("pack")
 require("remap")
-require("options")
