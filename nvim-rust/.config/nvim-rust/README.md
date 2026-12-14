@@ -13,7 +13,7 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
   noice.nvim) with `cmdheight=0`: messages go to a window at the bottom right, `g<` opens the
   message pager ([init.lua](init.lua)).
 - `vim.hl.hl_op()` highlights yanked and put text, `scrolloffpad`, `previewpopup` (floating
-  preview window), `messagesopt` timeout ([set.lua](lua/set.lua)).
+  preview window), `messagesopt` timeout ([options.lua](lua/options.lua)).
 - `v:starttime` for the startup time in the dashboard, `:packupdate`.
 - Built-in defaults worth knowing: multicursor (`Q`, `<C-LeftMouse>`, `zq`), `:restart` / `ZR`,
   `]N` / `[N` (expand selection to treesitter sibling), `al` / `il` text objects.
@@ -52,7 +52,6 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                    | Treesitter parsers installer, highlighting, indentation and folding        | [treesitter.lua](lua/plugins/treesitter.lua)             |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | Fuzzy finder (files, grep, buffers, git, diagnostics...)                   | [telescope.lua](lua/plugins/telescope.lua)               |
 | [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Native fzf sorter for telescope                                            | -                                                        |
-| [telescope-ui-select.nvim](https://github.com/nvim-telescope/telescope-ui-select.nvim)   | Uses telescope for `vim.ui.select` (code actions, etc.)                    | -                                                        |
 | [which-key.nvim](https://github.com/folke/which-key.nvim)                                | Popup showing available keybindings, grouped                               | [which-key.lua](lua/plugins/which-key.lua)               |
 | [leap.nvim](https://codeberg.org/andyg/leap.nvim)                                        | Jump anywhere with 2-char search labels (`s` / `S` / `gs`)                 | [leap.lua](lua/plugins/leap.lua)                         |
 | [flit.nvim](https://github.com/ggandor/flit.nvim)                                        | Multi-line `f` / `t` motions with leap labels                              | [leap.lua](lua/plugins/leap.lua)                         |

@@ -45,4 +45,4 @@ end
 -- files loaded from ~/.config/nvim/lua folder
 require("pack")
 require("remap")
-require("set")
+require("options")
