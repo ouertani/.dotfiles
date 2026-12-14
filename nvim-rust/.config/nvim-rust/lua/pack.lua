@@ -91,7 +91,6 @@ vim.pack.add({
 	gh("nvim-telescope/telescope-fzf-native.nvim"),
 	gh("nvim-telescope/telescope-ui-select.nvim"),
 	{ src = gh("nvim-neo-tree/neo-tree.nvim"), version = "v3.x" },
-	gh("stevearc/oil.nvim"),
 	gh("folke/trouble.nvim"),
 	gh("folke/persistence.nvim"),
 
@@ -139,7 +138,6 @@ for _, name in ipairs({
 	"lint",
 	"telescope",
 	"neo-tree",
-	"oil",
 	"trouble",
 	"persistence",
 	"gitsigns",

@@ -11,10 +11,10 @@ map("v", "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "Send to Claude" })
 map("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Accept diff" })
 map("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Deny diff" })
 
--- in the file explorers: add the file under the cursor
+-- in neo-tree: add the file under the cursor
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("UserClaudeCode", {}),
-	pattern = { "neo-tree", "oil" },
+	pattern = "neo-tree",
 	callback = function(ev)
 		map("n", "<leader>as", "<cmd>ClaudeCodeTreeAdd<cr>", { desc = "Add file", buffer = ev.buf })
 	end,

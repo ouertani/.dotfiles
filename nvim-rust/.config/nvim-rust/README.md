@@ -25,13 +25,23 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)                            | Buffer tabline (LazyVim setup): pin, close left / right, diagnostics       | [bufferline.lua](lua/plugins/bufferline.lua)             |
 | [blink.cmp](https://github.com/saghen/blink.cmp)                                         | Completion engine (LSP, path, snippets, buffer and cmdline sources)        | [blink.lua](lua/plugins/blink.lua)                       |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                     | Collection of VSCode-style snippets used by blink.cmp                      | -                                                        |
-| [catppuccin](https://github.com/catppuccin/nvim)                                         | Default colorscheme (mocha flavour, transparent bg)                        | [colorscheme.lua](lua/plugins/colorscheme.lua)          |
+| [catppuccin](https://github.com/catppuccin/nvim)                                         | Default colorscheme (latte, white base)                                    | [colorscheme.lua](lua/plugins/colorscheme.lua)          |
 | [tokyonight](https://github.com/folke/tokyonight.nvim)                                   | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)                                | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [rose-pine](https://github.com/rose-pine/neovim)                                         | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim)                              | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [gruvbox-material](https://github.com/sainnhe/gruvbox-material)                          | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [nord.nvim](https://github.com/gbprod/nord.nvim)                                         | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [everforest](https://github.com/sainnhe/everforest)                                      | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [nightfox.nvim](https://github.com/EdenEast/nightfox.nvim)                               | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [onedarkpro.nvim](https://github.com/olimorris/onedarkpro.nvim)                          | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [github-nvim-theme](https://github.com/projekt0n/github-nvim-theme)                      | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [papercolor-theme](https://github.com/NLKNguyen/papercolor-theme)                        | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [vscode.nvim](https://github.com/Mofiqul/vscode.nvim)                                    | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [quietlight.vim](https://github.com/aonemd/quietlight.vim)                               | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [koda.nvim](https://github.com/oskarnurm/koda.nvim)                                      | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [auto-save.nvim](https://github.com/okuuva/auto-save.nvim)                               | Saves 2 s after editing (and formats), `:ASToggle`                         | [auto-save.lua](lua/plugins/auto-save.lua)               |
+| [claudecode.nvim](https://github.com/coder/claudecode.nvim)                              | Claude Code inside Neovim (`<leader>a`)                                    | [claudecode.lua](lua/plugins/claudecode.lua)             |
 | [conform.nvim](https://github.com/stevearc/conform.nvim)                                 | Formatter runner (prettierd, stylua, rustfmt, oxfmt...), formats on save   | [conform.lua](lua/plugins/conform.lua)                   |
 | [nvim-lint](https://github.com/mfussenegger/nvim-lint)                                   | Asynchronous linter runner (oxlint, shellcheck, markdownlint, yamllint...) | [lint.lua](lua/plugins/lint.lua)                         |
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                               | Default configurations for language servers                                | [lspconfig.lua](lua/plugins/lspconfig.lua)               |
@@ -55,7 +65,6 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [snacks.nvim](https://github.com/folke/snacks.nvim)                                      | Dashboard, terminal, lazygit, toggles, words... (as used by LazyVim)       | [dashboard.lua](lua/plugins/dashboard.lua)               |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)                      | File type icons                                                            | -                                                        |
 | [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)                         | File explorer (filesystem, buffers, git status), on the right             | [neo-tree.lua](lua/plugins/neo-tree.lua)                 |
-| [oil.nvim](https://github.com/stevearc/oil.nvim)                                         | Edit the file system like a buffer                                         | [oil.lua](lua/plugins/oil.lua)                           |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git signs in the gutter, hunk actions, line blame                          | [gitsigns.lua](lua/plugins/gitsigns.lua)                 |
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim)                               | Git diff and file history views                                            | [diffview.lua](lua/plugins/diffview.lua)                 |
 | [trouble.nvim](https://github.com/folke/trouble.nvim)                                    | Lists for diagnostics, symbols, LSP references, quickfix and location list | [trouble.lua](lua/plugins/trouble.lua)                   |
@@ -79,8 +88,8 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 
 The keys are LazyVim's (its default keymaps and the telescope, dap, test, rust and leap extras),
 so `<leader>` keys can be looked up in the popup (which-key, `<leader>?` for the buffer keys) or
-with `<leader>sk`. "(Root Dir)" means the project root (LSP workspace, else git root, see
-[util.lua](lua/util.lua)), "(cwd)" Neovim's working directory. Not in LazyVim: `<leader>l`
+with `<leader>sk`. "(Root Dir)" and "(cwd)" are both Neovim's working directory (like
+`root_spec = { "cwd" }` in the LazyVim config, see [util.lua](lua/util.lua)). Not in LazyVim: `<leader>l`
 (terminal apps), `<leader>uv` / `<leader>uB` / `<leader>uk`, `<leader>tc` / `<leader>tC`
 (coverage), `<leader>gd` / `<leader>gD` / `<leader>gq` (diffview), `<leader>bj` (pick buffer).
 
@@ -111,6 +120,20 @@ with `<leader>sk`. "(Root Dir)" means the project root (LSP workspace, else git 
 | `<leader><tab>f`     | n    | First Tab        |
 | `<leader><tab>l`     | n    | Last Tab         |
 | `<leader><tab>o`     | n    | Close Other Tabs |
+
+### `<leader>a` AI (Claude Code)
+
+| Keys         | Mode | Description                          |
+| ------------ | ---- | ------------------------------------ |
+| `<leader>ac` | n    | Toggle Claude                        |
+| `<leader>af` | n    | Focus Claude                         |
+| `<leader>ar` | n    | Resume Claude                        |
+| `<leader>aC` | n    | Continue Claude                      |
+| `<leader>ab` | n    | Add current buffer                   |
+| `<leader>as` | v    | Send selection to Claude             |
+| `<leader>as` | n    | Add file (in neo-tree)               |
+| `<leader>aa` | n    | Accept diff                          |
+| `<leader>ad` | n    | Deny diff                            |
 
 ### `<leader>b` Buffer
 
@@ -367,7 +390,9 @@ with `<leader>sk`. "(Root Dir)" means the project root (LSP workspace, else git 
 | `<C-s>`                  | n, i, x | Save file                                       |
 | `<C-/>`                  | n, t    | Toggle floating terminal (root dir)             |
 | `gco` / `gcO`            | n       | Add comment below / above                       |
-| `-`                      | n       | Open parent directory (Oil)                     |
+| `<leader>o` / `<leader>O` | n      | New line below / above, without comment         |
+| `<leader>p`              | x       | Paste over the selection without yanking it     |
+| `gzs`                    | n       | Surround the word with double quotes            |
 | `<Esc>`                  | n, i, s | Clear search highlight, stop snippet            |
 | `jj`                     | i       | Exit insert mode                                |
 
