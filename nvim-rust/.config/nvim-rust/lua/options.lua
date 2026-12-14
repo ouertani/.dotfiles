@@ -14,6 +14,10 @@ vim.opt.backup = false
 -- Save undo history
 vim.opt.undofile = true
 
+-- Share yank / delete / paste with the system clipboard (like LazyVim). Not over SSH: there the
+-- terminal's own copy / paste (OSC 52) is used.
+vim.opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
+
 -- keep the cursor line centered (from the LazyVim config)
 vim.opt.scrolloff = 999
 -- 0.13: also at the end of the file
