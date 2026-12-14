@@ -30,21 +30,19 @@ require("conform").setup({
 		css = { "prettierd", "prettier", stop_after_first = true },
 		scss = { "prettierd", "prettier", stop_after_first = true },
 		yaml = { "prettierd", "prettier", stop_after_first = true },
-		json = {
-			"oxfmt",
-			"prettierd",
-			"prettier",
-			stop_after_first = true,
-		},
-		markdown = {
-			"prettierd",
-			"prettier",
-			"oxfmt",
-			stop_after_first = true,
-		},
+		json = { "prettierd", "prettier", stop_after_first = true },
+		markdown = { "prettierd", "prettier", stop_after_first = true },
 	},
 	format_on_save = function(bufnr)
 		if vim.tbl_contains(formatting_on_demand, vim.bo[bufnr].filetype) then
+			return
+		end
+		-- <leader>uf / <leader>uF (LazyVim): vim.g.autoformat, overridden by vim.b.autoformat
+		local enabled = vim.b[bufnr].autoformat
+		if enabled == nil then
+			enabled = vim.g.autoformat ~= false
+		end
+		if not enabled then
 			return
 		end
 		return { timeout_ms = 500, lsp_format = "fallback" }

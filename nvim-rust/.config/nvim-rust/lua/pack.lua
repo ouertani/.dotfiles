@@ -57,7 +57,7 @@ vim.pack.add({
 	gh("nvim-lualine/lualine.nvim"),
 	gh("akinsho/bufferline.nvim"),
 	gh("Bekaboo/dropbar.nvim"),
-	gh("folke/snacks.nvim"), -- dashboard only
+	gh("folke/snacks.nvim"), -- dashboard, terminal, lazygit, toggles, words...
 	gh("karb94/neoscroll.nvim"),
 	gh("nvzone/showkeys"),
 

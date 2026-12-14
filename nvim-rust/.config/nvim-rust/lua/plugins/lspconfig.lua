@@ -68,7 +68,7 @@ vim.keymap.set("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
 -- Non-LSP tools (mason-lspconfig only handles servers): linters used by nvim-lint (lint.lua)
 -- and formatters used by conform (conform.lua).
 -- Installed in the background on startup when missing.
-local mason_tools = { "shellcheck", "jsonlint", "yamllint", "ansible-lint", "markdownlint", "stylua", "prettierd" }
+local mason_tools = { "shellcheck", "jsonlint", "yamllint", "markdownlint", "stylua", "prettierd" }
 local registry = require("mason-registry")
 registry.refresh(function()
 	for _, name in ipairs(mason_tools) do

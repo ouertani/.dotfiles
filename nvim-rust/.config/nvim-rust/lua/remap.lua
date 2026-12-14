@@ -16,7 +16,16 @@ map({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = tru
 map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
-map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+-- <C-l> also clears the 0.13 multicursors (added with Q), like Neovim's default <C-l>: when the
+-- buffer has cursors it clears them, otherwise it goes to the right window
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<C-l>", function()
+	if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+	else
+		vim.cmd.wincmd("l")
+	end
+end, { desc = "Clear Multicursors / Go to Right Window" })
 
 -- Resize window using <ctrl> arrow keys
 map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })

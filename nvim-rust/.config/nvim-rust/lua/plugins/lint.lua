@@ -26,7 +26,6 @@ lint.linters_by_ft = {
 	markdown = { "markdownlint" },
 	json = { "jsonlint" },
 	yaml = { "yamllint" },
-	ansible = { "ansible_lint" },
 }
 
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {

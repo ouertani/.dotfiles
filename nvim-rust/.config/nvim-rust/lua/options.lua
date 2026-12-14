@@ -41,7 +41,7 @@ vim.opt.previewpopup = "height:15,width:80"
 -- 0.13: ephemeral messages in the ui2 msg window (see init.lua) stay 4s, `g<` shows them all
 vim.opt.messagesopt = "hit-enter,history:500,timeout:4000"
 -- Diagnostics: full message as virtual lines under the cursor line, short virtual text on the
--- other lines (<leader>ul switches back to virtual text only).
+-- other lines (<leader>uv switches back to virtual text only).
 vim.diagnostic.config({
 	virtual_text = { current_line = false },
 	-- 0.13 overflow: wrap long messages even when 'wrap' is off (the default "auto" only wraps
