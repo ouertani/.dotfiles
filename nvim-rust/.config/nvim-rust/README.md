@@ -78,8 +78,7 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | Async IO library (used by neotest and nvim-dap-ui)                         | -                                                        |
 | [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua utility library (used by telescope and neotest)                        | -                                                        |
 | [nvim-coverage](https://github.com/andythigpen/nvim-coverage)                            | Displays test coverage in the sign column                                  | [coverage.lua](lua/plugins/coverage.lua)                 |
-| [undotree](https://github.com/mbbill/undotree)                                           | Undo history visualizer                                                    | [undotree.lua](lua/plugins/undotree.lua)                 |
-| [persistence.nvim](https://github.com/folke/persistence.nvim)                            | Automatic session saving / restoring                                       | [persistence.lua](lua/plugins/persistence.lua)           |
+| undotree (built-in `nvim.undotree`)                                                      | Undo history tree, `<leader>su` (replaces mbbill/undotree)                 | [undotree.lua](lua/plugins/undotree.lua)                 |
 | [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)     | Renders markdown inside the buffer                                         | [init.lua](lua/plugins/init.lua)                         |
 | [markdown-preview.nvim](https://github.com/sammaji/markdown-preview.nvim)                | Live markdown preview in the browser                                       | [markdown-preview.lua](lua/plugins/markdown-preview.lua) |
 | [showkeys](https://github.com/nvzone/showkeys)                                           | Shows pressed keys on screen (for streaming)                               | [showkeys.lua](lua/plugins/showkeys.lua)                 |
@@ -252,15 +251,11 @@ with `<leader>sk`. "(Root Dir)" and "(cwd)" are both Neovim's working directory 
 | `<leader>ls` | n    | Serpl (search / replace) |
 | `<leader>lt` | n    | Terminal                 |
 
-### `<leader>q` Quit / session
+### `<leader>q` Quit
 
 | Keys         | Mode | Description                   |
 | ------------ | ---- | ----------------------------- |
-| `<leader>qd` | n    | Don't save this session       |
-| `<leader>ql` | n    | Restore last session          |
 | `<leader>qq` | n    | Quit All                      |
-| `<leader>qS` | n    | Select Session                |
-| `<leader>qs` | n    | Restore session (current dir) |
 
 ### `<leader>s` Search
 
