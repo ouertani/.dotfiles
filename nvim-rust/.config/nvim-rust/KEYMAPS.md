@@ -352,7 +352,7 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `<C-Space>`                   | i, c | Open the menu                              |
 | `<C-e>`                       | i, c | Close the menu                             |
 | `<Tab>` / `<S-Tab>`           | i    | Jump to the next / previous snippet field  |
-| `<C-b>` / `<C-f>`, `<C-d>`    | i    | Scroll the documentation                   |
+| `<C-b>` / `<C-f>` or `<C-d>`  | i    | Scroll the documentation up / down         |
 | `<C-k>`                       | i    | Signature help                             |
 | `<Tab>` / `<S-Tab>`           | c    | Select next / previous suggestion on the command line |
 

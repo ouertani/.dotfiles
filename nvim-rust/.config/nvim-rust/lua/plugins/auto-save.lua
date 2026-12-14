@@ -1,6 +1,8 @@
--- Auto-save, set up like the LazyVim config: saves 2s after leaving insert mode / changing text,
--- right away when leaving the buffer or Neovim, and waits while in visual mode or in a picker
--- prompt. Saving also formats (conform format_on_save). :ASToggle turns it off.
+-- Auto-save, set up like the LazyVim config: saves 2s after leaving insert mode / changing text
+-- (waiting while in visual mode), and right away when leaving the buffer (switching buffers,
+-- opening a picker...) or Neovim. Only real files: not unnamed buffers or special buffers.
+-- Saving also formats (conform format_on_save, <leader>uf to turn it off). :ASToggle turns
+-- auto-save off.
 
 local group = vim.api.nvim_create_augroup("autosave", {})
 
@@ -30,23 +32,6 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 	end,
 })
 
--- ... and for the telescope prompt (the LazyVim config did this for the snacks picker)
-vim.api.nvim_create_autocmd("FileType", {
-	group = group,
-	pattern = "TelescopePrompt",
-	callback = function(ev)
-		vim.api.nvim_exec_autocmds("User", { pattern = "TelescopePromptEnter" })
-		vim.api.nvim_create_autocmd("BufLeave", {
-			group = group,
-			buf = ev.buf,
-			once = true,
-			callback = function()
-				vim.api.nvim_exec_autocmds("User", { pattern = "TelescopePromptLeave" })
-			end,
-		})
-	end,
-})
-
 require("auto-save").setup({
 	enabled = true,
 	trigger_events = { -- See :h events
@@ -55,16 +40,18 @@ require("auto-save").setup({
 			"InsertLeave",
 			"TextChanged",
 			{ "User", pattern = "VisualLeave" },
-			{ "User", pattern = "TelescopePromptLeave" },
 		},
 		cancel_deferred_save = {
 			"InsertEnter",
 			{ "User", pattern = "VisualEnter" },
-			{ "User", pattern = "TelescopePromptEnter" },
 		},
 	},
-	condition = function()
+	condition = function(buf)
+		-- a named, normal, modifiable buffer (else the write fails and "AutoSaved" is still shown)
 		return vim.fn.mode() ~= "i"
+			and vim.api.nvim_buf_get_name(buf) ~= ""
+			and vim.bo[buf].buftype == ""
+			and vim.bo[buf].modifiable
 	end,
 	write_all_buffers = false,
 	noautocmd = false,
