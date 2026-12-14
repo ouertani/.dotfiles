@@ -1,0 +1,16 @@
+# ripgrep config — loaded via RIPGREP_CONFIG_PATH (see ~/.config/zsh/tools.zsh)
+--smart-case
+--hidden
+--follow
+--glob=!.git/
+--glob=!node_modules/
+--glob=!target/
+--glob=!.DS_Store
+--max-columns=200
+--max-columns-preview
+# Catppuccin Mocha-ish colors
+--colors=path:fg:0x89,0xb4,0xfa
+--colors=line:fg:0xa6,0xe3,0xa1
+--colors=column:fg:0x6c,0x70,0x86
+--colors=match:fg:0xf3,0x8b,0xa8
+--colors=match:style:bold

@@ -9,7 +9,7 @@ require("neo-tree").setup({
 		bind_to_cwd = false,
 		follow_current_file = { enabled = true },
 		use_libuv_file_watcher = true,
-		-- `:e <dir>` shows the directory in the tree on the left (the only tree, not a second one
+		-- `:e <dir>` shows the directory in the tree on the right (the only tree, not a second one
 		-- in the current window); `nvim <dir>` shows the dashboard, see init.lua
 		hijack_netrw_behavior = "open_default",
 	},

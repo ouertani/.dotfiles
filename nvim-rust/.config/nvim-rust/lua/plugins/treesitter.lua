@@ -49,8 +49,19 @@ vim.filetype.add({
 vim.filetype.add({ extension = { mdx = "mdx" } })
 vim.treesitter.language.register("markdown", "mdx")
 
+-- Treesitter folding: window-local options, set on the windows that show the buffer (not the
+-- current window, which may show another buffer when a file is loaded in the background)
+local function set_folds(buf)
+	for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+		vim.wo[win][0].foldmethod = "expr"
+		vim.wo[win][0].foldexpr = vim.treesitter.foldexpr
+	end
+end
+
+local group = vim.api.nvim_create_augroup("UserTreesitter", {})
+
 vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("UserTreesitter", {}),
+	group = group,
 	-- nested: setting 'syntax' below must trigger the Syntax event that loads the syntax file
 	nested = true,
 	callback = function(ev)
@@ -60,13 +71,21 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 		-- 0.13: expr options take Lua functions (called without arguments, line in v:lnum)
 		vim.bo[ev.buf].indentexpr = require("nvim-treesitter").indentexpr
-		-- treesitter folding (window-local options, set on the window showing the buffer)
-		vim.wo[0][0].foldmethod = "expr"
-		vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
+		set_folds(ev.buf)
 		-- keep regex highlighting along treesitter for markdown
 		if ev.match == "markdown" or ev.match == "mdx" then
 			-- the name of the syntax file to load ("on" would look for a syntax/on.vim)
 			vim.bo[ev.buf].syntax = "markdown"
+		end
+	end,
+})
+
+-- buffers shown in a window after their FileType event (loaded in the background, or a new split)
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	group = group,
+	callback = function(ev)
+		if vim.treesitter.highlighter.active[ev.buf] then
+			set_folds(ev.buf)
 		end
 	end,
 })
