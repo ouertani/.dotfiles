@@ -19,6 +19,9 @@ vim.g.loaded_tarPlugin = 1
 vim.g.loaded_tutor_mode_plugin = 1
 vim.g.loaded_nvim_zip_plugin = true
 
+-- 0.13 built-in directory listing off: neo-tree shows directories (`:e <dir>`)
+vim.g.loaded_nvim_dir_plugin = true
+
 -- disable netrw at the very start of your init.lua
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1

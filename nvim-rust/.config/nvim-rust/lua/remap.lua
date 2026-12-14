@@ -282,6 +282,11 @@ vim.api.nvim_create_autocmd("TermClose", {
 		if not vim.api.nvim_buf_is_valid(ev.buf) then
 			return
 		end
+		-- snacks terminals (<leader>ft, <C-/>, lazygit) handle their own exit: they stay open on
+		-- failure to show the error
+		if vim.b[ev.buf].snacks_terminal then
+			return
+		end
 		local argv = vim.api.nvim_get_chan_info(vim.bo[ev.buf].channel).argv or {}
 		local name = vim.b[ev.buf].launcher
 		if not name and table.concat(argv, " ") ~= vim.o.shell then

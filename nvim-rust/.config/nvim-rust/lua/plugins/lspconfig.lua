@@ -87,7 +87,6 @@ require("mason-lspconfig").setup({
 		"ltex_plus",
 		"rust_analyzer",
 		"yamlls",
-		"zls",
 	},
 	-- calls vim.lsp.enable() for all installed servers, except rust_analyzer: rustaceanvim
 	-- starts it itself, enabling it here too would attach two clients

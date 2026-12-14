@@ -19,11 +19,6 @@ require("neotest").setup({
 				end
 			end,
 		}),
-		require("neotest-zig")({
-			dap = {
-				adapter = "codelldb",
-			},
-		}),
 		require("neotest-vitest")({}),
 		-- Rust tests through rust-analyzer runnables (neotest-rust is archived)
 		require("rustaceanvim.neotest"),

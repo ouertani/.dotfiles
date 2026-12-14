@@ -23,7 +23,6 @@ local parsers = {
 	"typescript",
 	"vimdoc",
 	"yaml",
-	"zig",
 	"xml",
 	"markdown",
 	"markdown_inline",
@@ -52,6 +51,8 @@ vim.treesitter.language.register("markdown", "mdx")
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("UserTreesitter", {}),
+	-- nested: setting 'syntax' below must trigger the Syntax event that loads the syntax file
+	nested = true,
 	callback = function(ev)
 		-- no-op if no parser is available for this filetype
 		if not pcall(vim.treesitter.start, ev.buf) then
@@ -64,7 +65,8 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
 		-- keep regex highlighting along treesitter for markdown
 		if ev.match == "markdown" or ev.match == "mdx" then
-			vim.bo[ev.buf].syntax = "on"
+			-- the name of the syntax file to load ("on" would look for a syntax/on.vim)
+			vim.bo[ev.buf].syntax = "markdown"
 		end
 	end,
 })

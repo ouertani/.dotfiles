@@ -102,7 +102,6 @@ vim.pack.add({
 	gh("nvim-neotest/neotest"),
 	gh("nvim-neotest/neotest-jest"),
 	gh("marilari88/neotest-vitest"),
-	gh("lawrence-laz/neotest-zig"),
 	gh("andythigpen/nvim-coverage"),
 
 	-- markdown

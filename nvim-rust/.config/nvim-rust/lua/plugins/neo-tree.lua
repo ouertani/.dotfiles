@@ -73,7 +73,8 @@ end, { desc = "Buffer Explorer" })
 -- Refresh the git status in the tree after lazygit exits
 vim.api.nvim_create_autocmd("TermClose", {
 	group = vim.api.nvim_create_augroup("UserNeoTree", {}),
-	pattern = "*lazygit",
+	-- also lazygit with arguments (log, file history): the buffer name ends with them
+	pattern = "*lazygit*",
 	callback = function()
 		if package.loaded["neo-tree.sources.git_status"] then
 			require("neo-tree.sources.git_status").refresh()

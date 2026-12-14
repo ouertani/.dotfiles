@@ -39,7 +39,8 @@ vim.opt.shortmess:append("u")
 -- 0.13: preview window commands (:pedit, :ptag, ...) open in a float (border from 'winborder')
 vim.opt.previewpopup = "height:15,width:80"
 -- 0.13: ephemeral messages in the ui2 msg window (see init.lua) stay 4s, `g<` shows them all
-vim.opt.messagesopt = "hit-enter,history:500,timeout:4000"
+-- (appended: the default also has progress:c, for progress messages)
+vim.opt.messagesopt:append("timeout:4000")
 -- Diagnostics: full message as virtual lines under the cursor line, short virtual text on the
 -- other lines (<leader>uv switches back to virtual text only).
 vim.diagnostic.config({

@@ -13,7 +13,7 @@ require("mason-nvim-dap").setup({
 	-- You'll need to check that you have the required things installed
 	-- online, please don't ask me how to install them :)
 	ensure_installed = {
-		-- the only debugger: Rust / Zig (rustaceanvim, neotest-zig)
+		-- the only debugger: Rust (rustaceanvim)
 		"codelldb",
 	},
 })
@@ -51,16 +51,6 @@ dapui.setup({
 --   local hl = (type == 'Stopped') and 'DapStop' or 'DapBreak'
 --   vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
 -- end
-
--- neotest-zig always adds `command source ~/.lldbinit`, and codelldb aborts the launch
--- when that file does not exist. Drop the command in that case.
-dap.listeners.on_config["neotest-zig-lldbinit"] = function(config)
-	if config.name == "Debug with neotest-zig" and not vim.uv.fs_stat(vim.fs.normalize("~/.lldbinit")) then
-		config = vim.deepcopy(config)
-		config.initCommands = nil
-	end
-	return config
-end
 
 dap.listeners.after.event_initialized["dapui_config"] = dapui.open
 dap.listeners.before.event_terminated["dapui_config"] = dapui.close

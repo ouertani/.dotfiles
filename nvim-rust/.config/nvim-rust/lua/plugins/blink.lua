@@ -27,7 +27,7 @@ local opts = {
 		-- <CR> accepts, <Tab>/<S-Tab> jump in snippets, <C-n>/<C-p> select,
 		-- <C-Space> opens, <C-e> closes, <C-b>/<C-f> scroll docs, <C-k> signature
 		preset = "enter",
-		["<C-d>"] = { "scroll_documentation_up", "fallback" },
+		["<C-d>"] = { "scroll_documentation_down", "fallback" },
 	},
 	completion = {
 		documentation = { auto_show = true, auto_show_delay_ms = 300 },
