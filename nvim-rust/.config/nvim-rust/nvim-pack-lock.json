@@ -4,11 +4,6 @@
       "rev": "141e5b4cb5df51e659fc039e25d227360f4dffcd",
       "src": "https://github.com/okuuva/auto-save.nvim"
     },
-    "blink.cmp": {
-      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
-      "src": "https://github.com/saghen/blink.cmp",
-      "version": "1.0.0 - 2.0.0"
-    },
     "bufferline.nvim": {
       "rev": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3",
       "src": "https://github.com/akinsho/bufferline.nvim"
@@ -40,10 +35,6 @@
     "flit.nvim": {
       "rev": "ef18183b22377741e154cffb5b914516381d3870",
       "src": "https://github.com/ggandor/flit.nvim"
-    },
-    "friendly-snippets": {
-      "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
-      "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "github-theme": {
       "rev": "c106c9472154d6b2c74b74565616b877ae8ed31d",

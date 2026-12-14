@@ -46,3 +46,4 @@ end
 require("pack")
 require("remap")
 require("options")
+require("completion")

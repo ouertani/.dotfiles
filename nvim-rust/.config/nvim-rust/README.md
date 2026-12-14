@@ -23,8 +23,6 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | Plugin                                                                                   | Description                                                                | Config                                                   |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
 | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)                            | Buffer tabline (LazyVim setup): pin, close left / right, diagnostics       | [bufferline.lua](lua/plugins/bufferline.lua)             |
-| [blink.cmp](https://github.com/saghen/blink.cmp)                                         | Completion engine (LSP, path, snippets, buffer and cmdline sources)        | [blink.lua](lua/plugins/blink.lua)                       |
-| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                     | Collection of VSCode-style snippets used by blink.cmp                      | -                                                        |
 | [catppuccin](https://github.com/catppuccin/nvim)                                         | Default colorscheme (latte, white base)                                    | [colorscheme.lua](lua/plugins/colorscheme.lua)          |
 | [tokyonight](https://github.com/folke/tokyonight.nvim)                                   | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)                                | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
@@ -393,6 +391,7 @@ with `<leader>sk`. "(Root Dir)" and "(cwd)" are both Neovim's working directory 
 In neo-tree: `l` open, `h` close node, `Y` copy path, `O` open with the system app, `P` toggle
 preview, `?` all mappings.
 
-Completion (blink.cmp `enter` preset): `<CR>` accept, `<C-n>` / `<C-p>` select, `<C-Space>` open,
-`<C-e>` close, `<Tab>` / `<S-Tab>` jump in snippets, `<C-b>` / `<C-f>` and `<C-d>` scroll docs,
-`<C-k>` signature help.
+Completion (built into Neovim, [completion.lua](lua/completion.lua)): a menu as you type with
+LSP items and words from open buffers; `<CR>` accept, `<C-n>` / `<C-p>` select, `<C-Space>`
+open (LSP), `<C-e>` close, `<Tab>` / `<S-Tab>` jump in snippets, `<C-k>` signature help. On the
+command line (`:` `/` `?`), suggestions pop up as you type: `<Tab>` / arrows to move through them.

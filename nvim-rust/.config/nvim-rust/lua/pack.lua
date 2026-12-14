@@ -63,9 +63,6 @@ vim.pack.add({
 
 	-- editing
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
-	-- release tags ship the prebuilt Rust fuzzy matcher (no cargo build needed)
-	{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
-	gh("rafamadriz/friendly-snippets"),
 	-- leap moved from GitHub to Codeberg
 	"https://codeberg.org/andyg/leap.nvim",
 	gh("ggandor/flit.nvim"),
@@ -122,7 +119,6 @@ for _, name in ipairs({
 	"neoscroll",
 	"showkeys",
 	"treesitter",
-	"blink",
 	"leap",
 	"surround",
 	"hardtime",
