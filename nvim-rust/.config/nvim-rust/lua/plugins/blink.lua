@@ -32,7 +32,7 @@ local opts = {
 	completion = {
 		documentation = { auto_show = true, auto_show_delay_ms = 300 },
 	},
-	-- your own snippets: VSCode-style JSON in ~/.config/nvim/snippets/ (default search path)
+	-- snippets: LSP ones and friendly-snippets
 	sources = {
 		default = { "lsp", "path", "snippets", "buffer" },
 	},
