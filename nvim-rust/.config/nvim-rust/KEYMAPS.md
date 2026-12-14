@@ -6,7 +6,7 @@ operator-pending (after `d`, `c`, `y`...), `i` insert, `c` command line, `t` ter
 The keys follow LazyVim (its default keymaps plus the telescope, dap, test, rust, leap and
 claudecode extras). Not in LazyVim: `<leader>l` (terminal apps), `<leader>uv` / `<leader>uB` /
 `<leader>uk`, `<leader>tc` / `<leader>tC` (coverage), `<leader>gd` / `<leader>gD` / `<leader>gq`
-(diffview), `<leader>bj` (pick buffer), `<leader>o` / `<leader>O` / `<leader>p`, `gzs`, `jj`.
+(diffview), `<leader>bj` (pick buffer), `<leader>ce` / `<leader>cD` / `<leader>cx` (Rust diagnostics), `<leader>o` / `<leader>O` / `<leader>p`, `gzs`, `jj`.
 
 In Neovim: press `<leader>` and wait for the which-key popup, `<leader>?` for the keys of the
 current buffer, `<leader>sk` to search all keymaps. "(Root Dir)" and "(cwd)" both mean Neovim's
@@ -88,6 +88,9 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `<leader>cm` | n       | Mason                                                         |
 | `<leader>cp` | n       | Markdown Preview                                              |
 | `<leader>cR` | n       | Code Action *(Rust files)*                                    |
+| `<leader>cD` | n       | Render Diagnostic, as cargo prints it *(Rust files)*          |
+| `<leader>ce` | n       | Explain Error (rustc error code) *(Rust files)*               |
+| `<leader>cx` | n       | Related Diagnostics *(Rust files)*                            |
 | `<leader>cR` | n       | Rename File *(when an LSP server is attached)*                |
 | `<leader>cr` | n       | Rename *(when an LSP server is attached)*                     |
 | `<leader>cS` | n       | LSP references/definitions/... (Trouble)                      |
