@@ -7,7 +7,10 @@ telescope.setup({
 			}),
 		},
 	},
-	pickers = {},
+	pickers = {
+		-- show dotfiles (.env, .github...), but not the .git directory (from the LazyVim config)
+		find_files = { hidden = true, file_ignore_patterns = { "^%.git/" } },
+	},
 })
 telescope.load_extension("ui-select")
 -- native sorter, skipped if the C library was not built

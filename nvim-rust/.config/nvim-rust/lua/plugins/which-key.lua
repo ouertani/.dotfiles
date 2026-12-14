@@ -8,6 +8,7 @@ require("which-key").setup({
 		{
 			mode = { "n", "x" },
 			{ "<leader><tab>", group = "tabs" },
+			{ "<leader>a", group = "ai" },
 			{ "<leader>c", group = "code" },
 			{ "<leader>d", group = "debug" },
 			{ "<leader>f", group = "file/find" },

@@ -45,6 +45,14 @@ vim.pack.add({
 	gh("ellisonleao/gruvbox.nvim"),
 	gh("sainnhe/gruvbox-material"),
 	gh("gbprod/nord.nvim"),
+	gh("sainnhe/everforest"),
+	gh("EdenEast/nightfox.nvim"),
+	gh("olimorris/onedarkpro.nvim"),
+	{ src = gh("projekt0n/github-nvim-theme"), name = "github-theme" },
+	gh("NLKNguyen/papercolor-theme"),
+	gh("Mofiqul/vscode.nvim"),
+	gh("aonemd/quietlight.vim"),
+	gh("oskarnurm/koda.nvim"),
 	gh("folke/which-key.nvim"),
 	gh("nvim-lualine/lualine.nvim"),
 	gh("akinsho/bufferline.nvim"),
@@ -64,6 +72,10 @@ vim.pack.add({
 	gh("kylechui/nvim-surround"),
 	gh("m4xshen/hardtime.nvim"),
 	gh("mbbill/undotree"),
+	gh("okuuva/auto-save.nvim"),
+
+	-- AI
+	gh("coder/claudecode.nvim"),
 
 	-- LSP, formatting, linting
 	gh("mason-org/mason.nvim"),
@@ -119,6 +131,8 @@ for _, name in ipairs({
 	"surround",
 	"hardtime",
 	"undotree",
+	"auto-save",
+	"claudecode",
 	"lspconfig",
 	"rustaceanvim",
 	"conform",

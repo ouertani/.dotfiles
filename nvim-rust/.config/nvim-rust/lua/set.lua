@@ -14,9 +14,12 @@ vim.opt.backup = false
 -- Save undo history
 vim.opt.undofile = true
 
-vim.opt.scrolloff = 8
--- 0.13: keep that margin at the end of the file too
+-- keep the cursor line centered (from the LazyVim config)
+vim.opt.scrolloff = 999
+-- 0.13: also at the end of the file
 vim.opt.scrolloffpad = 1
+-- highlight the cursor line (LazyVim default)
+vim.opt.cursorline = true
 -- no `~` on the lines after the end of the buffer (like LazyVim)
 vim.opt.fillchars = { eob = " " }
 vim.opt.signcolumn = "yes"

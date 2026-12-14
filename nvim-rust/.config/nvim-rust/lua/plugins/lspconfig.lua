@@ -81,6 +81,7 @@ end)
 require("mason-lspconfig").setup({
 	ensure_installed = {
 		"eslint",
+		"helm_ls",
 		"jsonls",
 		"lua_ls",
 		"ltex_plus",

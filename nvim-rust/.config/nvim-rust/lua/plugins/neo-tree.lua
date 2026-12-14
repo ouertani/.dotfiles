@@ -1,16 +1,6 @@
 -- File explorer, set up like LazyVim's (keys and options).
 
--- Project root, like LazyVim.root(): workspace of the LSP attached to the buffer, else the git
--- root, else the cwd.
-local function root()
-	local buf = vim.api.nvim_get_current_buf()
-	for _, client in ipairs(vim.lsp.get_clients({ bufnr = buf })) do
-		if client.root_dir then
-			return client.root_dir
-		end
-	end
-	return vim.fs.root(buf, ".git") or vim.uv.cwd()
-end
+local root = require("util").root
 
 require("neo-tree").setup({
 	sources = { "filesystem", "buffers", "git_status" },

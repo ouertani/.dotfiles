@@ -14,6 +14,7 @@ local parsers = {
 	"gitcommit",
 	"go",
 	"groovy",
+	"helm",
 	"graphql",
 	"html",
 	"java",
@@ -39,6 +40,21 @@ local parsers = {
 }
 
 require("nvim-treesitter").install(parsers)
+
+-- Helm charts (LazyVim's lang.helm extra uses vim-helm for this): yaml files in a chart's
+-- templates/ directory, its .tpl helpers and helmfiles
+local function helm_template(path)
+	if vim.fs.root(path, "Chart.yaml") then
+		return "helm"
+	end
+end
+vim.filetype.add({
+	pattern = {
+		[".*/templates/.*%.ya?ml"] = helm_template,
+		[".*/templates/.*%.tpl"] = helm_template,
+		["helmfile.*%.ya?ml"] = "helm",
+	},
+})
 
 -- no dedicated mdx parser: highlight .mdx files with the markdown parser
 vim.filetype.add({ extension = { mdx = "mdx" } })

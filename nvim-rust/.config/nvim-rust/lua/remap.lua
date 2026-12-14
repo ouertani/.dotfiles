@@ -82,6 +82,12 @@ map("x", ">", ">gv")
 map("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Below" })
 map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Above" })
 
+-- from the LazyVim config: paste over the selection without losing the yanked text, and new
+-- lines below / above without continuing a comment
+map("x", "<leader>p", '"_dP', { desc = "Paste Without Yanking" })
+map("n", "<leader>o", "o<Esc>^Da", { desc = "New Line Below (no comment)" })
+map("n", "<leader>O", "O<Esc>^Da", { desc = "New Line Above (no comment)" })
+
 -- new file
 map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 

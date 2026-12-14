@@ -12,6 +12,13 @@ require("vim._core.ui2").enable({
 -- Make sure to set `mapleader` before loading plugins so your mappings are correct
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+-- unused built-in plugins, not loaded at startup (from the LazyVim config; :TOhtml is already
+-- loaded on demand in 0.13)
+vim.g.loaded_gzip = 1
+vim.g.loaded_tarPlugin = 1
+vim.g.loaded_tutor_mode_plugin = 1
+vim.g.loaded_nvim_zip_plugin = true
+
 -- disable netrw at the very start of your init.lua
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
