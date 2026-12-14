@@ -13,11 +13,8 @@ require("mason-nvim-dap").setup({
 	-- You'll need to check that you have the required things installed
 	-- online, please don't ask me how to install them :)
 	ensure_installed = {
-		-- Rust / Zig (rustaceanvim, neotest-zig)
+		-- the only debugger: Rust / Zig (rustaceanvim, neotest-zig)
 		"codelldb",
-		-- JavaScript / TypeScript: Node.js and Chrome, and Firefox
-		"js-debug-adapter",
-		"firefox-debug-adapter",
 	},
 })
 
