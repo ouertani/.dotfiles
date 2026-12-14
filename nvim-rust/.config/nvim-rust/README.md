@@ -25,7 +25,13 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [barbar.nvim](https://github.com/romgrk/barbar.nvim)                                     | Tabline listing open buffers, with pick / pin / close                      | [barbar.lua](lua/plugins/barbar.lua)                     |
 | [blink.cmp](https://github.com/saghen/blink.cmp)                                         | Completion engine (LSP, path, snippets, buffer and cmdline sources)        | [blink.lua](lua/plugins/blink.lua)                       |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                     | Collection of VSCode-style snippets used by blink.cmp                      | -                                                        |
-| [catppuccin](https://github.com/catppuccin/nvim)                                         | Colorscheme (mocha flavour, transparent background)                        | [catppuccin.lua](lua/plugins/catppuccin.lua)             |
+| [catppuccin](https://github.com/catppuccin/nvim)                                         | Default colorscheme (mocha flavour, transparent bg)                        | [catppuccin.lua](lua/plugins/catppuccin.lua)             |
+| [tokyonight](https://github.com/folke/tokyonight.nvim)                                   | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)                                | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [rose-pine](https://github.com/rose-pine/neovim)                                         | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim)                              | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [gruvbox-material](https://github.com/sainnhe/gruvbox-material)                          | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
+| [nord.nvim](https://github.com/gbprod/nord.nvim)                                         | Colorscheme, pick with `<leader>uC`                                        | [colorscheme.lua](lua/plugins/colorscheme.lua)           |
 | [conform.nvim](https://github.com/stevearc/conform.nvim)                                 | Formatter runner (prettierd, stylua, rustfmt, oxfmt...), formats on save   | [conform.lua](lua/plugins/conform.lua)                   |
 | [nvim-lint](https://github.com/mfussenegger/nvim-lint)                                   | Asynchronous linter runner (oxlint, shellcheck, markdownlint, yamllint...) | [lint.lua](lua/plugins/lint.lua)                         |
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                               | Default configurations for language servers                                | [lspconfig.lua](lua/plugins/lspconfig.lua)               |
@@ -224,6 +230,7 @@ tree in place of the directory.
 | `<leader>ub` | n    | Line blame               |
 | `<leader>uu` | n    | Undotree                 |
 | `<leader>uk` | n    | Showkeys                 |
+| `<leader>uC` | n    | Colorscheme with preview |
 
 ### `<leader>w` Windows
 

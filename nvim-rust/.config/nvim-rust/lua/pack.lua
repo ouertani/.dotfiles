@@ -37,7 +37,14 @@ vim.pack.add({
 	gh("nvim-tree/nvim-web-devicons"),
 
 	-- UI
+	-- colorschemes (<leader>uC to pick one, see plugins/colorscheme.lua)
 	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
+	gh("folke/tokyonight.nvim"),
+	gh("rebelot/kanagawa.nvim"),
+	{ src = gh("rose-pine/neovim"), name = "rose-pine" },
+	gh("ellisonleao/gruvbox.nvim"),
+	gh("sainnhe/gruvbox-material"),
+	gh("gbprod/nord.nvim"),
 	gh("folke/which-key.nvim"),
 	gh("nvim-lualine/lualine.nvim"),
 	gh("romgrk/barbar.nvim"),
@@ -94,10 +101,11 @@ vim.pack.add({
 	gh("sammaji/markdown-preview.nvim"),
 })
 
--- Plugin configs, in lua/plugins/. Order matters: the colorscheme first, mason (lspconfig)
+-- Plugin configs, in lua/plugins/. Order matters: the colorschemes first, mason (lspconfig)
 -- before mason-nvim-dap (debug), treesitter before the plugins using its parsers.
 for _, name in ipairs({
 	"catppuccin",
+	"colorscheme",
 	"which-key",
 	"lualine",
 	"barbar",

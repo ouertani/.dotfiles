@@ -38,23 +38,6 @@ local parsers = {
 	"markdown_inline",
 }
 
--- Use a maintained scss grammar that supports the module system
--- (`@use "x" as y;`, `@use "x" with (...)`, `@forward ... hide`, `m.func()`).
--- Highlights are adapted in queries/scss/highlights.scm.
-vim.api.nvim_create_autocmd("User", {
-	pattern = "TSUpdate",
-	callback = function()
-		require("nvim-treesitter.parsers").scss = {
-			install_info = {
-				url = "https://github.com/savetheclocktower/tree-sitter-scss",
-				branch = "master",
-				revision = "f5dfc3b4609d01fb11af8c97f3948fffeff25e92",
-			},
-			maintainers = { "@savetheclocktower" },
-		}
-	end,
-})
-
 require("nvim-treesitter").install(parsers)
 
 -- no dedicated mdx parser: highlight .mdx files with the markdown parser

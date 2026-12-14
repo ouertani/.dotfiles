@@ -1,4 +1,4 @@
--- setup must be called before loading the colorscheme
+-- setup must be called before loading the colorscheme (done in colorscheme.lua)
 require("catppuccin").setup({
 	flavour = "mocha", -- latte, frappe, macchiato, mocha
 	background = { -- :h background
@@ -34,4 +34,3 @@ require("catppuccin").setup({
 	custom_highlights = {},
 	auto_integrations = true,
 })
-vim.cmd.colorscheme("catppuccin")

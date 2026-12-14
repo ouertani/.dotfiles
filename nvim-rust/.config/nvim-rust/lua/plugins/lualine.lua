@@ -1,6 +1,7 @@
 require("lualine").setup({
 	options = {
-		theme = "catppuccin-nvim",
+		-- follows the current colorscheme (<leader>uC)
+		theme = "auto",
 		disabled_filetypes = {
 			"neo-tree",
 			"dashboard",
