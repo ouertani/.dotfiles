@@ -1,0 +1,12 @@
+-- Sessions are only saved when at least one file buffer is open (`need = 1`, the default)
+require("persistence").setup({})
+
+vim.keymap.set("n", "<leader>qs", function()
+	require("persistence").load()
+end, { desc = "Restore session (current dir)" })
+vim.keymap.set("n", "<leader>ql", function()
+	require("persistence").load({ last = true })
+end, { desc = "Restore last session" })
+vim.keymap.set("n", "<leader>qd", function()
+	require("persistence").stop()
+end, { desc = "Don't save this session" })
