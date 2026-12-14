@@ -1,3 +1,8 @@
+-- Default config for all LSP servers: blink.cmp's completion capabilities
+vim.lsp.config("*", {
+	capabilities = require("blink.cmp").get_lsp_capabilities({}, false),
+})
+
 -- Server-specific config
 vim.lsp.config("lua_ls", {
 	settings = {

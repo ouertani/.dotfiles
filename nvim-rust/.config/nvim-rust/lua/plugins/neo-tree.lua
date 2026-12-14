@@ -12,8 +12,6 @@ require("neo-tree").setup({
 		-- `:e <dir>` shows the directory in the tree on the right (the only tree, not a second one
 		-- in the current window); `nvim <dir>` shows the dashboard, see init.lua
 		hijack_netrw_behavior = "open_default",
-		-- show dotfiles and gitignored files, dimmed (instead of "(n hidden items)")
-		filtered_items = { visible = true },
 	},
 	window = {
 		-- on the right of the screen (LazyVim: left)

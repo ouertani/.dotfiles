@@ -13,6 +13,7 @@ vim.g.rustaceanvim = function()
 					vim.cmd.RustLsp("debuggables")
 				end, { desc = "Rust Debuggables", buffer = bufnr })
 			end,
+			capabilities = require("blink.cmp").get_lsp_capabilities({}, false),
 			default_settings = {
 				["rust-analyzer"] = {
 					check = {
