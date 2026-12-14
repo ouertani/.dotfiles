@@ -1,18 +1,71 @@
 local telescope = require("telescope")
 telescope.setup({
-	extensions = {
-		["ui-select"] = {
-			require("telescope.themes").get_dropdown({
-				-- even more opts
-			}),
-		},
-	},
 	pickers = {
 		-- show dotfiles (.env, .github...), but not the .git directory (from the LazyVim config)
 		find_files = { hidden = true, file_ignore_patterns = { "^%.git/" } },
 	},
 })
-telescope.load_extension("ui-select")
+
+-- vim.ui.select in a telescope dropdown: code actions (<leader>ca), z= spelling suggestions,
+-- :tselect, :browse oldfiles, :recover... Replaces telescope-ui-select (unmaintained, uses
+-- vim.F.if_nil, removed in Neovim 0.15).
+vim.ui.select = function(items, opts, on_choice)
+	opts = opts or {}
+	local format_item = opts.format_item or tostring
+	local entries = {}
+	for idx, item in ipairs(items) do
+		local text = format_item(item)
+		-- code actions: show the server that offers it
+		if opts.kind == "codeaction" and item.ctx and item.ctx.client_id then
+			local client = vim.lsp.get_client_by_id(item.ctx.client_id)
+			text = client and ("%s  [%s]"):format(text, client.name) or text
+		end
+		entries[#entries + 1] = { idx = idx, item = item, text = ("%d: %s"):format(idx, text) }
+	end
+
+	local actions = require("telescope.actions")
+	local action_state = require("telescope.actions.state")
+	local done = false
+	local function finish(entry)
+		if done then
+			return
+		end
+		done = true
+		-- after the picker window is closed, so the callback can open windows or prompts
+		vim.schedule(function()
+			on_choice(entry and entry.item, entry and entry.idx)
+		end)
+	end
+
+	require("telescope.pickers")
+		.new(require("telescope.themes").get_dropdown(), {
+			prompt_title = (opts.prompt or "Select"):gsub(":%s*$", ""),
+			finder = require("telescope.finders").new_table({
+				results = entries,
+				entry_maker = function(e)
+					return { value = e, display = e.text, ordinal = e.text }
+				end,
+			}),
+			sorter = require("telescope.config").values.generic_sorter({}),
+			attach_mappings = function(bufnr)
+				actions.select_default:replace(function()
+					local selected = action_state.get_selected_entry()
+					-- before closing: closing runs the "closed without choosing" hook below
+					finish(selected and selected.value)
+					actions.close(bufnr)
+				end)
+				-- closed without choosing (<Esc>, <C-c>)
+				actions.close:enhance({
+					post = function()
+						finish(nil)
+					end,
+				})
+				return true
+			end,
+		})
+		:find()
+end
+
 -- native sorter, skipped if the C library was not built
 pcall(telescope.load_extension, "fzf")
 

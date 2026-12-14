@@ -138,7 +138,7 @@ Snacks.toggle
 Snacks.toggle.treesitter():map("<leader>uT")
 Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
 Snacks.toggle.inlay_hints():map("<leader>uh")
--- not in LazyVim: diagnostics as virtual lines on the cursor line (default, see set.lua) or as
+-- not in LazyVim: diagnostics as virtual lines on the cursor line (default, see options.lua) or as
 -- virtual text on every line
 Snacks.toggle
 	.new({

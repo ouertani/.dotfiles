@@ -88,10 +88,8 @@ vim.pack.add({
 	-- navigation
 	gh("nvim-telescope/telescope.nvim"),
 	gh("nvim-telescope/telescope-fzf-native.nvim"),
-	gh("nvim-telescope/telescope-ui-select.nvim"),
 	{ src = gh("nvim-neo-tree/neo-tree.nvim"), version = "v3.x" },
 	gh("folke/trouble.nvim"),
-	gh("folke/persistence.nvim"),
 
 	-- git
 	gh("lewis6991/gitsigns.nvim"),
@@ -138,7 +136,6 @@ for _, name in ipairs({
 	"telescope",
 	"neo-tree",
 	"trouble",
-	"persistence",
 	"gitsigns",
 	"diffview",
 	"debug",
