@@ -12,5 +12,5 @@ map("n", "gzd", "<Plug>(nvim-surround-delete)", { desc = "Delete Surrounding" })
 map("n", "gzr", "<Plug>(nvim-surround-change)", { desc = "Replace Surrounding" })
 -- wrap the inner word in double quotes (from the LazyVim config, where it was gss)
 map("n", "gzs", 'gzaiw"', { remap = true, desc = "Surround Word with Quotes" })
--- wrap the WORD under the cursor (up to the spaces, e.g. foo.bar(x)) in double quotes
-map("n", "gzz", 'gzaiW"', { remap = true, desc = "Surround WORD with Quotes" })
+-- same as gzs, on the easier-to-type gzz
+map("n", "gzz", 'gzaiw"', { remap = true, desc = "Surround Word with Quotes" })

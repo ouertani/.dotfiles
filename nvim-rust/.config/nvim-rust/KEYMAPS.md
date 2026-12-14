@@ -305,7 +305,7 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `gza{char}`                   | x       | Surround the selection                               |
 | `gzd{char}` / `gzr{old}{new}` | n       | Delete / replace surrounding                         |
 | `gzs`                         | n       | Surround the word with double quotes                 |
-| `gzz`                         | n       | Surround the WORD (up to the spaces) with double quotes |
+| `gzz`                         | n       | Surround the word with double quotes (same as `gzs`) |
 | `<C-g>s` / `<C-g>S`           | i       | Add a surrounding pair around the cursor             |
 | `gco` / `gcO`                 | n       | Add a comment below / above                          |
 | `gc{motion}` / `gcc`          | n, x    | Toggle comment (Neovim built-in)                     |
