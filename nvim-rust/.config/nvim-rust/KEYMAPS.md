@@ -6,7 +6,7 @@ operator-pending (after `d`, `c`, `y`...), `i` insert, `c` command line, `t` ter
 The keys follow LazyVim (its default keymaps plus the telescope, dap, test, rust, leap and
 claudecode extras). Not in LazyVim: `<leader>l` (terminal apps), `<leader>uv` / `<leader>uB` /
 `<leader>uk`, `<leader>tc` / `<leader>tC` (coverage), `<leader>gd` / `<leader>gD` / `<leader>gq`
-(diffview), `<leader>bj` (pick buffer), `<leader>ce` / `<leader>cD` / `<leader>cx` (Rust diagnostics), `<leader>o` / `<leader>O` / `<leader>p`, `gzs`, `jj`.
+(diffview), `<leader>bj` (pick buffer), `gzz`, `<leader>ce` / `<leader>cD` / `<leader>cx` (Rust diagnostics), `<leader>o` / `<leader>O` / `<leader>p`, `gzs`, `jj`.
 
 In Neovim: press `<leader>` and wait for the which-key popup, `<leader>?` for the keys of the
 current buffer, `<leader>sk` to search all keymaps. "(Root Dir)" and "(cwd)" both mean Neovim's
@@ -305,6 +305,7 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `gza{char}`                   | x       | Surround the selection                               |
 | `gzd{char}` / `gzr{old}{new}` | n       | Delete / replace surrounding                         |
 | `gzs`                         | n       | Surround the word with double quotes                 |
+| `gzz{char}`                   | n       | Surround the WORD under the cursor (e.g. `gzz)`)     |
 | `<C-g>s` / `<C-g>S`           | i       | Add a surrounding pair around the cursor             |
 | `gco` / `gcO`                 | n       | Add a comment below / above                          |
 | `gc{motion}` / `gcc`          | n, x    | Toggle comment (Neovim built-in)                     |
