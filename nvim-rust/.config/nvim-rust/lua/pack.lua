@@ -49,7 +49,7 @@ vim.pack.add({
 	gh("nvim-lualine/lualine.nvim"),
 	gh("romgrk/barbar.nvim"),
 	gh("Bekaboo/dropbar.nvim"),
-	gh("nvimdev/dashboard-nvim"),
+	gh("folke/snacks.nvim"), -- dashboard only
 	gh("karb94/neoscroll.nvim"),
 	gh("nvzone/showkeys"),
 
@@ -58,7 +58,9 @@ vim.pack.add({
 	-- release tags ship the prebuilt Rust fuzzy matcher (no cargo build needed)
 	{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
 	gh("rafamadriz/friendly-snippets"),
-	gh("folke/flash.nvim"),
+	-- leap moved from GitHub to Codeberg
+	"https://codeberg.org/andyg/leap.nvim",
+	gh("ggandor/flit.nvim"),
 	gh("kylechui/nvim-surround"),
 	gh("m4xshen/hardtime.nvim"),
 	gh("mbbill/undotree"),
@@ -89,7 +91,6 @@ vim.pack.add({
 	gh("mfussenegger/nvim-dap"),
 	gh("rcarriga/nvim-dap-ui"),
 	gh("jay-babu/mason-nvim-dap.nvim"),
-	gh("leoluz/nvim-dap-go"),
 	gh("nvim-neotest/neotest"),
 	gh("nvim-neotest/neotest-jest"),
 	gh("marilari88/neotest-vitest"),
@@ -115,7 +116,7 @@ for _, name in ipairs({
 	"showkeys",
 	"treesitter",
 	"blink",
-	"flash",
+	"leap",
 	"surround",
 	"hardtime",
 	"undotree",

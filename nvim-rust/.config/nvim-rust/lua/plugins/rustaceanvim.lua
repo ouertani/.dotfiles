@@ -4,6 +4,15 @@
 vim.g.rustaceanvim = function()
 	return {
 		server = {
+			-- LazyVim's rust extra: Rust code actions and debuggables replace <leader>cR / <leader>dr
+			on_attach = function(_, bufnr)
+				vim.keymap.set("n", "<leader>cR", function()
+					vim.cmd.RustLsp("codeAction")
+				end, { desc = "Code Action", buffer = bufnr })
+				vim.keymap.set("n", "<leader>dr", function()
+					vim.cmd.RustLsp("debuggables")
+				end, { desc = "Rust Debuggables", buffer = bufnr })
+			end,
 			capabilities = require("blink.cmp").get_lsp_capabilities({}, false),
 			default_settings = {
 				["rust-analyzer"] = {

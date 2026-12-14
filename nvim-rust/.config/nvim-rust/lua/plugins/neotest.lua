@@ -30,37 +30,22 @@ require("neotest").setup({
 	},
 })
 
-local runNearest = function()
-	require("neotest").run.run()
+-- Keymaps of LazyVim's test extra (<leader>t)
+local function map(lhs, rhs, desc)
+	vim.keymap.set("n", lhs, rhs, { desc = desc })
 end
-vim.keymap.set("n", "<leader>rt", runNearest, { desc = "Run nearest test" })
-
-local runCurrent = function()
-	require("neotest").run.run(vim.fn.expand("%"))
+local neotest = function()
+	return require("neotest")
 end
-vim.keymap.set("n", "<leader>ra", runCurrent, { desc = "Run test in current file" })
-
-local runDebug = function()
-	require("neotest").run.run({ strategy = "dap" })
-end
-vim.keymap.set("n", "<leader>rd", runDebug, { desc = "Run and debug nearest test" })
-
-local runStopTest = function()
-	require("neotest").run.stop()
-end
-vim.keymap.set("n", "<leader>rs", runStopTest, { desc = "Stop nearest test run" })
-
-local runOutput = function()
-	require("neotest").output.open()
-end
-vim.keymap.set("n", "<leader>ro", runOutput, { desc = "Open test output" })
-
-vim.keymap.set("n", "<leader>rS", function()
-	require("neotest").summary.toggle()
-end, { desc = "Toggle test summary" })
-vim.keymap.set("n", "<leader>rl", function()
-	require("neotest").run.run_last()
-end, { desc = "Run last test" })
-vim.keymap.set("n", "<leader>rw", function()
-	require("neotest").watch.toggle(vim.fn.expand("%"))
-end, { desc = "Watch tests in current file" })
+-- stylua: ignore start
+map("<leader>tt", function() neotest().run.run(vim.fn.expand("%")) end, "Run File")
+map("<leader>tT", function() neotest().run.run(vim.uv.cwd()) end, "Run All Test Files")
+map("<leader>tr", function() neotest().run.run() end, "Run Nearest")
+map("<leader>tl", function() neotest().run.run_last() end, "Run Last")
+map("<leader>ts", function() neotest().summary.toggle() end, "Toggle Summary")
+map("<leader>to", function() neotest().output.open({ enter = true, auto_close = true }) end, "Show Output")
+map("<leader>tO", function() neotest().output_panel.toggle() end, "Toggle Output Panel")
+map("<leader>tS", function() neotest().run.stop() end, "Stop")
+map("<leader>tw", function() neotest().watch.toggle(vim.fn.expand("%")) end, "Toggle Watch")
+map("<leader>td", function() neotest().run.run({ strategy = "dap" }) end, "Debug Nearest")
+-- stylua: ignore end

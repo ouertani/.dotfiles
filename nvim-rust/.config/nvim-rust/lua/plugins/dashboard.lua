@@ -1,98 +1,60 @@
-local custom_header = {
-	[[    ____               _ _ __         ______                     __]],
-	[[   / __ )___  ____    (_|_) /   ___  / ____/___  ____ __________/ /]],
-	[[  / __  / _ \/ __ \  / / / /   / _ \/ / __/ __ \/ __ `/ ___/ __  / ]],
-	[[ / /_/ /  __/ / / / / / / /___/  __/ /_/ / / / / /_/ / /  / /_/ /  ]],
-	[[/_____/\___/_/ /_/_/ /_/_____/\___/\____/_/ /_/\__,_/_/   \__,_/   ]],
-	[[                /___/                                              ]],
-	[[ ]],
-}
+-- snacks.nvim: start screen laid out like LazyVim's, and "words" (LSP references). Its other
+-- modules used here (terminal, lazygit, toggle, bufdelete, rename, gitbrowse, zen) need no setup,
+-- see remap.lua. Dashboard pickers go through telescope.
 
-require("dashboard").setup({
-	theme = "doom",
-	config = {
-		header = custom_header,
-		week_header = {
-			enable = false,
+local header = [[
+   _____ ___
+  / ___// (_)___ ___
+  \__ \/ / / __ `__ \
+ ___/ / / / / / / / /
+/____/_/_/_/ /_/ /_/]]
+
+-- Like LazyVim's "startup" section, which only works with lazy.nvim
+local function startup()
+	local plugins = vim.pack.get()
+	local active = #vim.tbl_filter(function(p)
+		return p.active
+	end, plugins)
+	-- v:starttime (0.13): process start, in nanoseconds since the UNIX epoch
+	local now = vim.uv.clock_gettime("realtime")
+	local ms = math.floor(((now.sec * 1e9 + now.nsec) - vim.v.starttime) / 1e4 + 0.5) / 100
+	local v = vim.version()
+	return {
+		align = "center",
+		text = {
+			{ ("⚡ Neovim v%d.%d.%d loaded "):format(v.major, v.minor, v.patch), hl = "footer" },
+			{ ("%d/%d"):format(active, #plugins), hl = "special" },
+			{ " plugins in ", hl = "footer" },
+			{ ms .. "ms", hl = "special" },
 		},
-		center = {
-			{
-				action = "Telescope find_files",
-				desc = " Find File",
-				icon = " ",
-				key = "f",
-			},
-			{
-				action = "ene | startinsert",
-				desc = " New File",
-				icon = " ",
-				key = "n",
-			},
-			{
-				action = "Telescope oldfiles",
-				desc = " Recent Files",
-				icon = " ",
-				key = "r",
-			},
-			{
-				action = "Telescope live_grep",
-				desc = " Find Text",
-				icon = " ",
-				key = "g",
-			},
-			{
-				action = "e ~/.config/nvim/ | cd %:p:h",
-				desc = " Config",
-				icon = " ",
-				key = "c",
-			},
-			{
-				action = 'lua require("persistence").load()',
-				desc = " Restore Session",
-				icon = " ",
-				key = "s",
-			},
-			{
-				action = "DiffviewOpen",
-				desc = " Diff View",
-				icon = "⇆ ",
-				key = "d",
-			},
-			{
-				action = "Mason",
-				desc = " Mason",
-				icon = " ",
-				key = "m",
-			},
-			{
-				action = "packupdate",
-				desc = " Update plugins",
-				icon = "󰒲 ",
-				key = "u",
-			},
-			{
-				action = function()
-					vim.api.nvim_input("<cmd>qa<cr>")
-				end,
-				desc = " Quit",
-				icon = " ",
-				key = "q",
+	}
+end
+
+require("snacks").setup({
+	-- highlight the references of the word under the cursor, ]] / [[ jump between them
+	words = { enabled = true },
+	dashboard = {
+		enabled = true,
+		preset = {
+			header = header,
+			-- stylua: ignore
+			keys = {
+				{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+				{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+				{ icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+				{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+				{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+				{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
+				{ icon = "⇆ ", key = "d", desc = "Diff View", action = ":DiffviewOpen" },
+				{ icon = " ", key = "m", desc = "Mason", action = ":Mason" },
+				{ icon = "󰒲 ", key = "u", desc = "Update plugins", action = ":packupdate" },
+				{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
 			},
 		},
-		footer = function()
-			local plugins = vim.pack.get()
-			local active = #vim.tbl_filter(function(p)
-				return p.active
-			end, plugins)
-			-- v:starttime (0.13): process start, in nanoseconds since the UNIX epoch
-			local now = vim.uv.clock_gettime("realtime")
-			local ms = math.floor(((now.sec * 1e9 + now.nsec) - vim.v.starttime) / 1e4 + 0.5) / 100
-			local version = vim.version()
-			local nvim_version_info = "v" .. version.major .. "." .. version.minor .. "." .. version.patch
-			return {
-				("⚡ Neovim %s loaded %d/%d plugins in %sms"):format(nvim_version_info, active, #plugins, ms),
-			}
-		end,
-		vertical_center = true,
+		sections = {
+			{ section = "header" },
+			{ section = "keys", gap = 1, padding = 1 },
+			startup,
+		},
 	},
 })

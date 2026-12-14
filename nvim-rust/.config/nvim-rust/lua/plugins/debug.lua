@@ -13,14 +13,11 @@ require("mason-nvim-dap").setup({
 	-- You'll need to check that you have the required things installed
 	-- online, please don't ask me how to install them :)
 	ensure_installed = {
-		-- Update this to ensure that you have the debuggers for the langs you want
-		"delve",
-		-- Rust / Zig (neotest-rust, neotest-zig)
+		-- Rust / Zig (rustaceanvim, neotest-zig)
 		"codelldb",
-		"firefox-debug-adapter",
-		"java-test",
-		"java-debug-adapter",
+		-- JavaScript / TypeScript: Node.js and Chrome, and Firefox
 		"js-debug-adapter",
+		"firefox-debug-adapter",
 	},
 })
 
@@ -72,33 +69,51 @@ dap.listeners.after.event_initialized["dapui_config"] = dapui.open
 dap.listeners.before.event_terminated["dapui_config"] = dapui.close
 dap.listeners.before.event_exited["dapui_config"] = dapui.close
 
--- Install golang specific config
-require("dap-go").setup({
-	delve = {
-		-- On Windows delve must be run attached or it crashes.
-		-- See https://github.com/leoluz/nvim-dap-go/blob/main/README.md#configuring
-		detached = vim.fn.has("win32") == 0,
-	},
-})
 
--- Basic debugging keymaps, feel free to change to your liking!
-local function map(lhs, rhs, desc)
-	vim.keymap.set("n", lhs, rhs, { desc = desc })
+-- Keymaps of LazyVim's dap extra (<leader>d), plus the F keys
+local function map(lhs, rhs, desc, mode)
+	vim.keymap.set(mode or "n", lhs, rhs, { desc = desc })
 end
+local function get_args(config)
+	local args = type(config.args) == "function" and (config.args() or {}) or config.args or {}
+	local args_str = type(args) == "table" and table.concat(args, " ") or args
+	config = vim.deepcopy(config)
+	config.args = function()
+		local new_args = vim.fn.expand(vim.fn.input("Run with args: ", args_str))
+		return require("dap.utils").splitstr(new_args)
+	end
+	return config
+end
+
+map("<leader>dB", function()
+	dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
+end, "Breakpoint Condition")
+map("<leader>db", dap.toggle_breakpoint, "Toggle Breakpoint")
+map("<leader>dc", dap.continue, "Run/Continue")
+map("<leader>da", function()
+	dap.continue({ before = get_args })
+end, "Run with Args")
+map("<leader>dC", dap.run_to_cursor, "Run to Cursor")
+map("<leader>dg", dap.goto_, "Go to Line (No Execute)")
+map("<leader>di", dap.step_into, "Step Into")
+map("<leader>dj", dap.down, "Down")
+map("<leader>dk", dap.up, "Up")
+map("<leader>dl", dap.run_last, "Run Last")
+map("<leader>do", dap.step_out, "Step Out")
+map("<leader>dO", dap.step_over, "Step Over")
+map("<leader>dP", dap.pause, "Pause")
+map("<leader>dr", dap.repl.toggle, "Toggle REPL")
+map("<leader>ds", dap.session, "Session")
+map("<leader>dt", dap.terminate, "Terminate")
+map("<leader>dw", function()
+	require("dap.ui.widgets").hover()
+end, "Widgets")
+map("<leader>du", dapui.toggle, "Dap UI")
+map("<leader>de", dapui.eval, "Eval", { "n", "x" })
+
 map("<F5>", dap.continue, "Debug: Start/Continue")
 map("<F1>", dap.step_into, "Debug: Step Into")
 map("<F2>", dap.step_over, "Debug: Step Over")
 map("<F3>", dap.step_out, "Debug: Step Out")
 -- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
 map("<F7>", dapui.toggle, "Debug: See last session result.")
-map("<leader>db", dap.toggle_breakpoint, "Toggle breakpoint")
-map("<leader>dB", function()
-	dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
-end, "Set conditional breakpoint")
-map("<leader>dc", dap.continue, "Start / continue")
-map("<leader>di", dap.step_into, "Step into")
-map("<leader>do", dap.step_over, "Step over")
-map("<leader>dO", dap.step_out, "Step out")
-map("<leader>du", dapui.toggle, "Toggle debug UI")
-map("<leader>dr", dap.repl.toggle, "Toggle REPL")
-map("<leader>dt", dap.terminate, "Terminate")

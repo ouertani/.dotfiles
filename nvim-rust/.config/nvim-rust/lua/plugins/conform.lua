@@ -66,3 +66,31 @@ vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 end, {
 	desc = "Format code",
 })
+
+vim.keymap.set({ "n", "x" }, "<leader>cF", function()
+	require("conform").format({ formatters = { "injected" }, timeout_ms = 3000 })
+end, { desc = "Format Injected Langs" })
+
+-- autoformat on save toggles, like LazyVim
+Snacks.toggle({
+	name = "Auto Format (Global)",
+	get = function()
+		return vim.g.autoformat ~= false
+	end,
+	set = function(state)
+		vim.g.autoformat = state
+		vim.b.autoformat = nil
+	end,
+}):map("<leader>uf")
+Snacks.toggle({
+	name = "Auto Format (Buffer)",
+	get = function()
+		if vim.b.autoformat ~= nil then
+			return vim.b.autoformat
+		end
+		return vim.g.autoformat ~= false
+	end,
+	set = function(state)
+		vim.b.autoformat = state
+	end,
+}):map("<leader>uF")

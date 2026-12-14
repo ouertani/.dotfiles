@@ -87,3 +87,21 @@ vim.api.nvim_create_autocmd("TermClose", {
 		end
 	end,
 })
+
+-- Open the explorer on the left at startup, keeping the focus on the dashboard or the file.
+-- `nvim <dir>` already shows the tree in place of the directory (hijack_netrw_behavior).
+-- On UIEnter, scheduled: after the snacks dashboard, which is only drawn in a single window.
+vim.api.nvim_create_autocmd("UIEnter", {
+	group = vim.api.nvim_create_augroup("UserNeoTreeStart", {}),
+	desc = "Open neo-tree on startup",
+	once = true,
+	callback = function()
+		local arg = vim.fn.argv(0)
+		if arg ~= "" and vim.fn.isdirectory(arg) == 1 then
+			return
+		end
+		vim.schedule(function()
+			require("neo-tree.command").execute({ action = "show" })
+		end)
+	end,
+})

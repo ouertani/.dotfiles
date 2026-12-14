@@ -63,6 +63,7 @@ vim.lsp.config("eslint", {
 -- rust_analyzer is set up by rustaceanvim (rustaceanvim.lua), not here.
 
 require("mason").setup()
+vim.keymap.set("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
 
 -- Non-LSP tools (mason-lspconfig only handles servers): linters used by nvim-lint (lint.lua)
 -- and formatters used by conform (conform.lua).
@@ -91,39 +92,62 @@ require("mason-lspconfig").setup({
 	-- starts it itself, enabling it here too would attach two clients
 	automatic_enable = { exclude = { "rust_analyzer" } },
 })
--- Global mappings.
--- See `:help vim.diagnostic.*` for documentation on any of the below functions
-vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
-vim.keymap.set("n", "[d", function()
-	vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = "Go to previous diagnostic" })
-vim.keymap.set("n", "]d", function()
-	vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "Go to next diagnostic" })
-
--- Use LspAttach autocommand to only map the following keys
--- after the language server attaches to the current buffer
+-- LSP keymaps, the same as LazyVim's (set when a server attaches). Diagnostic keys ([d ]d [e ]e
+-- [w ]w <leader>cd) are in remap.lua. `gr` is "references" like in LazyVim, so the built-in gr*
+-- mappings (grn, gra...) are replaced by <leader>cr, <leader>ca...
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 	callback = function(ev)
-		-- Only the mappings without a built-in default are defined here.
-		-- See `:help lsp-defaults`.
-		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = ev.buf, desc = "Go to declaration" })
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
-		vim.keymap.set(
-			"n",
-			"<leader>cwa",
-			vim.lsp.buf.add_workspace_folder,
-			{ buffer = ev.buf, desc = "Add workspace folder" }
-		)
-		vim.keymap.set(
-			"n",
-			"<leader>cwr",
-			vim.lsp.buf.remove_workspace_folder,
-			{ buffer = ev.buf, desc = "Remove workspace folder" }
-		)
-		vim.keymap.set("n", "<leader>cwl", function()
-			print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-		end, { buffer = ev.buf, desc = "List workspace folders" })
+		local builtin = require("telescope.builtin")
+		local function map(mode, lhs, rhs, desc, opts)
+			vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { buffer = ev.buf, desc = desc }, opts or {}))
+		end
+
+		map("n", "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", "Lsp Info")
+		map("n", "gd", function()
+			builtin.lsp_definitions({ reuse_win = true })
+		end, "Goto Definition")
+		map("n", "gr", "<cmd>Telescope lsp_references<cr>", "References", { nowait = true })
+		map("n", "gI", function()
+			builtin.lsp_implementations({ reuse_win = true })
+		end, "Goto Implementation")
+		map("n", "gy", function()
+			builtin.lsp_type_definitions({ reuse_win = true })
+		end, "Goto T[y]pe Definition")
+		map("n", "gD", vim.lsp.buf.declaration, "Goto Declaration")
+		map("n", "K", function()
+			vim.lsp.buf.hover()
+		end, "Hover")
+		map("n", "gK", function()
+			vim.lsp.buf.signature_help()
+		end, "Signature Help")
+		map("i", "<c-k>", function()
+			vim.lsp.buf.signature_help()
+		end, "Signature Help")
+		map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
+		map({ "n", "x" }, "<leader>cc", vim.lsp.codelens.run, "Run Codelens")
+		map("n", "<leader>cC", function()
+			vim.lsp.codelens.enable(true, { bufnr = ev.buf })
+		end, "Refresh & Display Codelens")
+		map("n", "<leader>cR", function()
+			Snacks.rename.rename_file()
+		end, "Rename File")
+		map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
+		map("n", "<leader>cA", function()
+			vim.lsp.buf.code_action({ context = { only = { "source" }, diagnostics = {} } })
+		end, "Source Action")
+		-- jump between references of the word under the cursor (snacks words)
+		map("n", "]]", function()
+			Snacks.words.jump(vim.v.count1)
+		end, "Next Reference")
+		map("n", "[[", function()
+			Snacks.words.jump(-vim.v.count1)
+		end, "Prev Reference")
+		map("n", "<a-n>", function()
+			Snacks.words.jump(vim.v.count1, true)
+		end, "Next Reference")
+		map("n", "<a-p>", function()
+			Snacks.words.jump(-vim.v.count1, true)
+		end, "Prev Reference")
 	end,
 })

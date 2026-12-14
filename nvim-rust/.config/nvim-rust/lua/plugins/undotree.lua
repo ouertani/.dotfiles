@@ -1,3 +1,2 @@
-vim.keymap.set("n", "<leader>uu", vim.cmd.UndotreeToggle, {
-	desc = "Toggle undotree",
-})
+-- <leader>su: undo history, like LazyVim
+vim.keymap.set("n", "<leader>su", vim.cmd.UndotreeToggle, { desc = "Undotree" })

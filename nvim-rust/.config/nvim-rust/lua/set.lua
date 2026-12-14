@@ -17,6 +17,8 @@ vim.opt.undofile = true
 vim.opt.scrolloff = 8
 -- 0.13: keep that margin at the end of the file too
 vim.opt.scrolloffpad = 1
+-- no `~` on the lines after the end of the buffer (like LazyVim)
+vim.opt.fillchars = { eob = " " }
 vim.opt.signcolumn = "yes"
 
 -- Open files with all folds open (folds come from treesitter, see plugins/treesitter.lua)

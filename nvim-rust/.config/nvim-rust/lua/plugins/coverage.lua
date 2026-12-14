@@ -2,7 +2,8 @@ require("coverage").setup({
 	auto_reload = true,
 })
 
-vim.keymap.set("n", "<leader>rc", function()
+-- not in LazyVim: coverage next to the test keys
+vim.keymap.set("n", "<leader>tc", function()
 	local coverage = require("coverage")
 	-- the first press loads the report and shows the signs, then it toggles them
 	if vim.g.coverage_loaded then
@@ -12,6 +13,6 @@ vim.keymap.set("n", "<leader>rc", function()
 		vim.g.coverage_loaded = true
 	end
 end, { desc = "Toggle coverage" })
-vim.keymap.set("n", "<leader>rC", function()
+vim.keymap.set("n", "<leader>tC", function()
 	require("coverage").summary()
 end, { desc = "Coverage summary" })

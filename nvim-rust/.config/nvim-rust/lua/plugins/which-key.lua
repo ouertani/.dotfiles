@@ -1,43 +1,53 @@
 vim.o.timeout = true
 vim.o.timeoutlen = 300
 
+-- Groups of LazyVim's which-key spec, plus <leader>l (terminal apps) and <leader>t (tests)
 require("which-key").setup({
-	-- Labels only (no rhs): readable names for Neovim's built-in LSP mappings,
-	-- whose own descriptions are raw function names like "vim.lsp.buf.rename()".
+	preset = "helix",
 	spec = {
-		-- <leader> groups
 		{
-			"<leader>b",
-			group = "Buffers",
-			-- lists open buffers as 0-9 entries in the popup
-			expand = function()
-				return require("which-key.extras").expand.buf()
-			end,
+			mode = { "n", "x" },
+			{ "<leader><tab>", group = "tabs" },
+			{ "<leader>c", group = "code" },
+			{ "<leader>d", group = "debug" },
+			{ "<leader>f", group = "file/find" },
+			{ "<leader>g", group = "git" },
+			{ "<leader>gh", group = "hunks" },
+			{ "<leader>l", group = "launch (terminal apps)", icon = { icon = " ", color = "green" } },
+			{ "<leader>q", group = "quit/session" },
+			{ "<leader>s", group = "search" },
+			{ "<leader>t", group = "test" },
+			{ "<leader>u", group = "ui" },
+			{ "<leader>x", group = "diagnostics/quickfix", icon = { icon = "󱖫 ", color = "green" } },
+			{ "[", group = "prev" },
+			{ "]", group = "next" },
+			{ "g", group = "goto" },
+			{ "gz", group = "surround" },
+			{ "z", group = "fold" },
+			{
+				"<leader>b",
+				group = "buffer",
+				expand = function()
+					return require("which-key.extras").expand.buf()
+				end,
+			},
+			{
+				"<leader>w",
+				group = "windows",
+				proxy = "<c-w>",
+				expand = function()
+					return require("which-key.extras").expand.win()
+				end,
+			},
+			-- better descriptions
+			{ "gx", desc = "Open with system app" },
 		},
-		{ "<leader>c", group = "Code", mode = { "n", "v" } },
-		{ "<leader>cw", group = "LSP workspace folders" },
-		{ "<leader>d", group = "Debug" },
-		{ "<leader>f", group = "Find" },
-		{ "<leader>g", group = "Git" },
-		{ "<leader>h", group = "Git hunks", mode = { "n", "v" } },
-		{ "<leader>l", group = "Launch (terminal apps)" },
-		-- no "white" in which-key colors: use the theme text color (Normal)
-		{ "<leader>q", group = "Session / quit", icon = { icon = "", hl = "Normal" } },
-		{ "<leader>r", group = "Run tests / coverage", icon = { icon = "󰙨", color = "green" } },
-		{ "<leader>u", group = "Toggles" },
-		-- all <C-w> window commands, with labels
-		{ "<leader>w", proxy = "<c-w>", group = "Windows" },
-		{ "<leader>x", group = "Trouble lists", icon = { icon = "󰝖", color = "purple" } },
-
-		-- built-in LSP mappings
-		{ "gr", group = "LSP" },
-		{ "grn", desc = "Rename" },
-		{ "gra", desc = "Code action", mode = { "n", "x" } },
-		{ "grr", desc = "Go to references" },
-		{ "gri", desc = "Go to implementation" },
-		{ "grt", desc = "Go to type definition" },
-		{ "grx", desc = "Run codelens" },
-		{ "gO", desc = "Document symbols" },
-		{ "K", desc = "Hover" },
 	},
 })
+
+vim.keymap.set("n", "<leader>?", function()
+	require("which-key").show({ global = false })
+end, { desc = "Buffer Keymaps (which-key)" })
+vim.keymap.set("n", "<c-w><space>", function()
+	require("which-key").show({ keys = "<c-w>", loop = true })
+end, { desc = "Window Hydra Mode (which-key)" })

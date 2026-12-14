@@ -1,55 +1,65 @@
+-- Keymaps of LazyVim's gitsigns spec: ]h [h hunks, <leader>gh* hunk actions, ih text object
 require("gitsigns").setup({
-	on_attach = function(bufnr)
-		local gitsigns = require("gitsigns")
+	on_attach = function(buffer)
+		local gs = package.loaded.gitsigns
 
-		local function map(mode, l, r, opts)
-			opts = opts or {}
-			opts.buffer = bufnr
-			vim.keymap.set(mode, l, r, opts)
+		local function map(mode, l, r, desc)
+			vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc, silent = true })
 		end
 
-		-- Navigation
-		map("n", "]c", function()
+		-- stylua: ignore start
+		map("n", "]h", function()
 			if vim.wo.diff then
 				vim.cmd.normal({ "]c", bang = true })
 			else
-				gitsigns.nav_hunk("next")
+				gs.nav_hunk("next")
 			end
-		end, { desc = "Next hunk" })
-
-		map("n", "[c", function()
+		end, "Next Hunk")
+		map("n", "[h", function()
 			if vim.wo.diff then
 				vim.cmd.normal({ "[c", bang = true })
 			else
-				gitsigns.nav_hunk("prev")
+				gs.nav_hunk("prev")
 			end
-		end, { desc = "Previous hunk" })
+		end, "Prev Hunk")
+		map("n", "]H", function() gs.nav_hunk("last") end, "Last Hunk")
+		map("n", "[H", function() gs.nav_hunk("first") end, "First Hunk")
+		map({ "n", "x" }, "<leader>ghs", ":Gitsigns stage_hunk<CR>", "Stage Hunk")
+		map({ "n", "x" }, "<leader>ghr", ":Gitsigns reset_hunk<CR>", "Reset Hunk")
+		map("n", "<leader>ghS", gs.stage_buffer, "Stage Buffer")
+		map("n", "<leader>ghu", gs.undo_stage_hunk, "Undo Stage Hunk")
+		map("n", "<leader>ghR", gs.reset_buffer, "Reset Buffer")
+		map("n", "<leader>ghp", gs.preview_hunk_inline, "Preview Hunk Inline")
+		map("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame Line")
+		map("n", "<leader>ghB", function() gs.blame() end, "Blame Buffer")
+		map("n", "<leader>ghd", gs.diffthis, "Diff This")
+		map("n", "<leader>ghD", function() gs.diffthis("~") end, "Diff This ~")
+		map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "GitSigns Select Hunk")
+		-- stylua: ignore end
 
-		-- Actions
-		map("n", "<leader>hs", gitsigns.stage_hunk, { desc = "Stage / unstage hunk" })
-		map("n", "<leader>hr", gitsigns.reset_hunk, { desc = "Reset hunk" })
-		map("v", "<leader>hs", function()
-			gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-		end, { desc = "Stage selected lines" })
-		map("v", "<leader>hr", function()
-			gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-		end, { desc = "Reset selected lines" })
-		map("n", "<leader>hS", gitsigns.stage_buffer, { desc = "Stage buffer" })
-		map("n", "<leader>hR", gitsigns.reset_buffer, { desc = "Reset buffer" })
-		map("n", "<leader>hp", gitsigns.preview_hunk, { desc = "Preview hunk" })
-		-- replaces the deprecated toggle_deleted: show removed lines of the hunk inline
-		map("n", "<leader>hi", gitsigns.preview_hunk_inline, { desc = "Preview hunk inline" })
-		map("n", "<leader>hb", function()
-			gitsigns.blame_line({ full = true })
-		end, { desc = "Blame line" })
-		map("n", "<leader>hB", gitsigns.toggle_current_line_blame, { desc = "Toggle line blame" })
-		map("n", "<leader>ub", gitsigns.toggle_current_line_blame, { desc = "Line blame" })
-		map("n", "<leader>hd", gitsigns.diffthis, { desc = "Diff this" })
-		map("n", "<leader>hD", function()
-			gitsigns.diffthis("~")
-		end, { desc = "Diff this (cached)" })
-
-		-- Text object
-		map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "Select hunk" })
+		-- toggles: git signs (LazyVim), current line blame (not in LazyVim)
+		Snacks.toggle({
+			name = "Git Signs",
+			get = function()
+				return require("gitsigns.config").config.signcolumn
+			end,
+			set = function(state)
+				require("gitsigns").toggle_signs(state)
+			end,
+		}):map("<leader>uG")
+		Snacks.toggle({
+			name = "Line Blame",
+			get = function()
+				return require("gitsigns.config").config.current_line_blame
+			end,
+			set = function(state)
+				require("gitsigns").toggle_current_line_blame(state)
+			end,
+		}):map("<leader>uB")
 	end,
 })
+
+-- <leader>gb: blame line (LazyVim)
+vim.keymap.set("n", "<leader>gb", function()
+	require("gitsigns").blame_line({ full = true })
+end, { desc = "Git Blame Line" })

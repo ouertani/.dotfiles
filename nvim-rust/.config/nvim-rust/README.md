@@ -44,16 +44,17 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Native fzf sorter for telescope                                            | -                                                        |
 | [telescope-ui-select.nvim](https://github.com/nvim-telescope/telescope-ui-select.nvim)   | Uses telescope for `vim.ui.select` (code actions, etc.)                    | -                                                        |
 | [which-key.nvim](https://github.com/folke/which-key.nvim)                                | Popup showing available keybindings, grouped                               | [which-key.lua](lua/plugins/which-key.lua)               |
-| [flash.nvim](https://github.com/folke/flash.nvim)                                        | Jump anywhere with search labels, treesitter selections                    | [flash.lua](lua/plugins/flash.lua)                       |
-| [nvim-surround](https://github.com/kylechui/nvim-surround)                               | Add / change / delete surrounding pairs (quotes, brackets, tags...)        | [surround.lua](lua/plugins/surround.lua)                 |
+| [leap.nvim](https://codeberg.org/andyg/leap.nvim)                                        | Jump anywhere with 2-char search labels (`s` / `S` / `gs`)                 | [leap.lua](lua/plugins/leap.lua)                         |
+| [flit.nvim](https://github.com/ggandor/flit.nvim)                                        | Multi-line `f` / `t` motions with leap labels                              | [leap.lua](lua/plugins/leap.lua)                         |
+| [nvim-surround](https://github.com/kylechui/nvim-surround)                               | Add / change / delete surrounding pairs (`gza` / `gzr` / `gzd`)            | [surround.lua](lua/plugins/surround.lua)                 |
 | [hardtime.nvim](https://github.com/m4xshen/hardtime.nvim)                                | Hints to break bad vim habits (repeated `hjkl`, etc.)                      | [hardtime.lua](lua/plugins/hardtime.lua)                 |
 | [neoscroll.nvim](https://github.com/karb94/neoscroll.nvim)                               | Smooth scrolling                                                           | [neoscroll.lua](lua/plugins/neoscroll.lua)               |
 | [nui.nvim](https://github.com/MunifTanjim/nui.nvim)                                      | UI component library (used by neo-tree and hardtime)                          | -                                                        |
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)                             | Statusline                                                                 | [lualine.lua](lua/plugins/lualine.lua)                   |
 | [dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim)                                  | VSCode-like breadcrumbs in the winbar                                      | -                                                        |
-| [dashboard-nvim](https://github.com/nvimdev/dashboard-nvim)                              | Start screen with shortcuts                                                | [dashboard.lua](lua/plugins/dashboard.lua)               |
+| [snacks.nvim](https://github.com/folke/snacks.nvim)                                      | Dashboard, terminal, lazygit, toggles, words... (as used by LazyVim)       | [dashboard.lua](lua/plugins/dashboard.lua)               |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)                      | File type icons                                                            | -                                                        |
-| [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)                         | File explorer (filesystem, buffers, git status), set up like LazyVim's     | [neo-tree.lua](lua/plugins/neo-tree.lua)                 |
+| [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)                         | File explorer (filesystem, buffers, git status), opened on start           | [neo-tree.lua](lua/plugins/neo-tree.lua)                 |
 | [oil.nvim](https://github.com/stevearc/oil.nvim)                                         | Edit the file system like a buffer                                         | [oil.lua](lua/plugins/oil.lua)                           |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git signs in the gutter, hunk actions, line blame                          | [gitsigns.lua](lua/plugins/gitsigns.lua)                 |
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim)                               | Git diff and file history views                                            | [diffview.lua](lua/plugins/diffview.lua)                 |
@@ -61,7 +62,6 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 | [nvim-dap](https://github.com/mfussenegger/nvim-dap)                                     | Debug Adapter Protocol client                                              | [debug.lua](lua/plugins/debug.lua)                       |
 | [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)                                   | UI for nvim-dap (scopes, breakpoints, stacks, REPL...)                     | -                                                        |
 | [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)                   | Installs and configures debug adapters through mason                       | -                                                        |
-| [nvim-dap-go](https://github.com/leoluz/nvim-dap-go)                                     | Go debugging configuration (delve)                                         | -                                                        |
 | [neotest](https://github.com/nvim-neotest/neotest)                                       | Test runner framework                                                      | [neotest.lua](lua/plugins/neotest.lua)                   |
 | [neotest-jest](https://github.com/nvim-neotest/neotest-jest)                             | Jest adapter for neotest                                                   | -                                                        |
 | [neotest-vitest](https://github.com/marilari88/neotest-vitest)                           | Vitest adapter for neotest                                                 | -                                                        |
@@ -77,207 +77,302 @@ in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are
 
 ## Mappings
 
-Groups follow the which-key spec (`lua/plugins/which-key.lua`). Mode is `n` (normal) unless
-stated otherwise.
+The keys are LazyVim's (its default keymaps and the telescope, dap, test, rust and leap extras),
+so `<leader>` keys can be looked up in the popup (which-key, `<leader>?` for the buffer keys) or
+with `<leader>sk`. "(Root Dir)" means the project root (LSP workspace, else git root, see
+[util.lua](lua/util.lua)), "(cwd)" Neovim's working directory. Not in LazyVim: `<leader>l`
+(terminal apps), `<leader>uv` / `<leader>uB` / `<leader>uk`, `<leader>tc` / `<leader>tC`
+(coverage), `<leader>gd` / `<leader>gD` / `<leader>gq` (diffview), `<leader>bj` (pick buffer).
 
-### `<leader>b` Buffers
+### Top level
 
-| Keys           | Mode | Description                                 |
-| -------------- | ---- | ------------------------------------------- |
-| `<leader>bp`   | n    | Pick buffer                                 |
-| `<leader>bc`   | n    | Close buffer                                |
-| `<leader>bo`   | n    | Close other buffers (except pinned)         |
-| `<leader>bP`   | n    | Pin / unpin buffer                          |
-| `<leader>be`   | n    | Buffer explorer (neo-tree)                  |
-| `<leader>b0-9` | n    | Go to listed buffer (which-key buffer list) |
+| Keys              | Mode | Description                 |
+| ----------------- | ---- | --------------------------- |
+| `<leader>,`       | n    | Switch Buffer               |
+| `<leader>-`       | n    | Split Window Below          |
+| `<leader>/`       | n    | Grep (Root Dir)             |
+| `<leader>:`       | n    | Command History             |
+| `<leader><space>` | n    | Find Files (Root Dir)       |
+| `<leader>?`       | n    | Buffer Keymaps (which-key)  |
+| `<leader>``       | n    | Switch to Other Buffer      |
+| `<leader>E`       | n    | Explorer NeoTree (cwd)      |
+| `<leader>e`       | n    | Explorer NeoTree (Root Dir) |
+| `<leader>K`       | n    | Keywordprg                  |
+| `<leader>\|`      | n    | Split Window Right          |
 
-### `<leader>c` Code
+### `<leader><tab>` Tabs
 
-| Keys          | Mode | Description                            |
-| ------------- | ---- | -------------------------------------- |
-| `<leader>cf`  | n, v | Format code                            |
-| `<leader>cd`  | n    | Line diagnostics                       |
-| `<leader>cs`  | n    | Symbols (Trouble)                      |
-| `<leader>cl`  | n    | LSP definitions / references (Trouble) |
-| `<leader>cwa` | n    | Add LSP workspace folder               |
-| `<leader>cwr` | n    | Remove LSP workspace folder            |
-| `<leader>cwl` | n    | List LSP workspace folders             |
+| Keys                 | Mode | Description      |
+| -------------------- | ---- | ---------------- |
+| `<leader><tab><tab>` | n    | New Tab          |
+| `<leader><tab>[`     | n    | Previous Tab     |
+| `<leader><tab>]`     | n    | Next Tab         |
+| `<leader><tab>d`     | n    | Close Tab        |
+| `<leader><tab>f`     | n    | First Tab        |
+| `<leader><tab>l`     | n    | Last Tab         |
+| `<leader><tab>o`     | n    | Close Other Tabs |
 
-### `<leader>d` Debug
-
-| Keys         | Mode | Description                           |
-| ------------ | ---- | ------------------------------------- |
-| `<leader>db` | n    | Toggle breakpoint                     |
-| `<leader>dB` | n    | Set conditional breakpoint            |
-| `<leader>dc` | n    | Start / continue                      |
-| `<leader>di` | n    | Step into                             |
-| `<leader>do` | n    | Step over                             |
-| `<leader>dO` | n    | Step out                              |
-| `<leader>du` | n    | Toggle debug UI                       |
-| `<leader>dr` | n    | Toggle REPL                           |
-| `<leader>dt` | n    | Terminate                             |
-| `<F5>`       | n    | Start / continue                      |
-| `<F1>`       | n    | Step into                             |
-| `<F2>`       | n    | Step over                             |
-| `<F3>`       | n    | Step out                              |
-| `<F7>`       | n    | Toggle debug UI (last session result) |
-
-### `<leader>f` Find
-
-| Keys         | Mode | Description            |
-| ------------ | ---- | ---------------------- |
-| `<leader>ff` | n    | Find files             |
-| `<leader>ft` | n    | Find git files         |
-| `<leader>fg` | n    | Live grep              |
-| `<leader>fw` | n    | Grep word under cursor |
-| `<leader>fb` | n    | Buffers                |
-| `<leader>fo` | n    | Recent files           |
-| `<leader>f/` | n    | Search in buffer       |
-| `<leader>fe` | n    | Explorer (root dir)    |
-| `<leader>fE` | n    | Explorer (cwd)         |
-| `<leader>fd` | n    | Diagnostics            |
-| `<leader>fh` | n    | Help tags              |
-| `<leader>fk` | n    | Keymaps                |
-| `<leader>fr` | n    | Resume last search     |
-
-### `<leader>g` Git
-
-| Keys         | Mode | Description              |
-| ------------ | ---- | ------------------------ |
-| `<leader>gg` | n    | Lazygit                  |
-| `<leader>gs` | n    | Git status (telescope)   |
-| `<leader>gb` | n    | Git branches             |
-| `<leader>gc` | n    | Git commits              |
-| `<leader>gd` | n    | Diff view (working tree) |
-| `<leader>gh` | n    | File history             |
-| `<leader>gq` | n    | Close diff view          |
-| `<leader>ge` | n    | Git explorer (neo-tree)  |
-
-### `<leader>h` Git hunks
-
-| Keys         | Mode | Description               |
-| ------------ | ---- | ------------------------- |
-| `<leader>hs` | n    | Stage / unstage hunk      |
-| `<leader>hs` | v    | Stage selected lines      |
-| `<leader>hr` | n    | Reset hunk                |
-| `<leader>hr` | v    | Reset selected lines      |
-| `<leader>hS` | n    | Stage buffer              |
-| `<leader>hR` | n    | Reset buffer              |
-| `<leader>hp` | n    | Preview hunk              |
-| `<leader>hi` | n    | Preview hunk inline       |
-| `<leader>hb` | n    | Blame line                |
-| `<leader>hB` | n    | Toggle line blame         |
-| `<leader>hd` | n    | Diff this                 |
-| `<leader>hD` | n    | Diff this (cached)        |
-| `]c` / `[c`  | n    | Next / previous hunk      |
-| `ih`         | o, x | Select hunk (text object) |
-
-### `<leader>l` Launch (terminal apps)
-
-| Keys         | Mode | Description              |
-| ------------ | ---- | ------------------------ |
-| `<leader>lt` | n    | Terminal                 |
-| `<leader>lg` | n    | Lazygit                  |
-| `<leader>ld` | n    | Lazydocker               |
-| `<leader>lr` | n    | Rainfrog (databases)     |
-| `<leader>ls` | n    | Serpl (search / replace) |
-| `<leader>lh` | n    | Btop (processes)         |
-| `<leader>lc` | n    | Cmus (music)             |
-
-### `<leader>q` Session / quit
-
-| Keys         | Mode | Description                   |
-| ------------ | ---- | ----------------------------- |
-| `<leader>qq` | n    | Quit all                      |
-| `<leader>qs` | n    | Restore session (current dir) |
-| `<leader>ql` | n    | Restore last session          |
-| `<leader>qd` | n    | Don't save this session       |
-
-### `<leader>r` Run tests / coverage
+### `<leader>b` Buffer
 
 | Keys         | Mode | Description                 |
 | ------------ | ---- | --------------------------- |
-| `<leader>rt` | n    | Run nearest test            |
-| `<leader>ra` | n    | Run tests in current file   |
-| `<leader>rl` | n    | Run last test               |
-| `<leader>rd` | n    | Run and debug nearest test  |
-| `<leader>rs` | n    | Stop nearest test run       |
-| `<leader>ro` | n    | Open test output            |
-| `<leader>rS` | n    | Toggle test summary         |
-| `<leader>rw` | n    | Watch tests in current file |
-| `<leader>rc` | n    | Toggle coverage             |
-| `<leader>rC` | n    | Coverage summary            |
+| `<leader>bb` | n    | Switch to Other Buffer      |
+| `<leader>bD` | n    | Delete Buffer and Window    |
+| `<leader>bd` | n    | Delete Buffer               |
+| `<leader>be` | n    | Buffer Explorer             |
+| `<leader>bj` | n    | Pick Buffer                 |
+| `<leader>bl` | n    | Delete Buffers to the Left  |
+| `<leader>bo` | n    | Delete Other Buffers        |
+| `<leader>bP` | n    | Delete Non-Pinned Buffers   |
+| `<leader>bp` | n    | Toggle Pin                  |
+| `<leader>br` | n    | Delete Buffers to the Right |
 
-### `<leader>e` Explorer (neo-tree)
+### `<leader>c` Code
 
-| Keys        | Mode | Description                               |
-| ----------- | ---- | ----------------------------------------- |
-| `<leader>e` | n    | Explorer (root dir: LSP root or git root) |
-| `<leader>E` | n    | Explorer (cwd)                            |
+| Keys         | Mode | Description                              |
+| ------------ | ---- | ---------------------------------------- |
+| `<leader>cA` | n    | Source Action                            |
+| `<leader>ca` | n, x | Code Action                              |
+| `<leader>cC` | n    | Refresh & Display Codelens               |
+| `<leader>cc` | n, x | Run Codelens                             |
+| `<leader>cd` | n    | Line Diagnostics                         |
+| `<leader>cF` | n, x | Format Injected Langs                    |
+| `<leader>cf` | n, x | Format code                              |
+| `<leader>cl` | n    | Lsp Info                                 |
+| `<leader>cm` | n    | Mason                                    |
+| `<leader>cp` | n    | Markdown Preview                         |
+| `<leader>cR` | n    | Rename File                              |
+| `<leader>cr` | n    | Rename                                   |
+| `<leader>cS` | n    | LSP references/definitions/... (Trouble) |
+| `<leader>cs` | n    | Symbols (Trouble)                        |
 
-In the tree (LazyVim's mappings on top of neo-tree's defaults): `l` open, `h` close node, `Y` copy
-path, `O` open with the system app, `P` toggle preview, `?` all mappings. `nvim <dir>` opens the
-tree in place of the directory.
+### `<leader>d` Debug
 
-### `<leader>u` Toggles
+| Keys         | Mode | Description             |
+| ------------ | ---- | ----------------------- |
+| `<leader>da` | n    | Run with Args           |
+| `<leader>dB` | n    | Breakpoint Condition    |
+| `<leader>db` | n    | Toggle Breakpoint       |
+| `<leader>dC` | n    | Run to Cursor           |
+| `<leader>dc` | n    | Run/Continue            |
+| `<leader>de` | n, x | Eval                    |
+| `<leader>dg` | n    | Go to Line (No Execute) |
+| `<leader>di` | n    | Step Into               |
+| `<leader>dj` | n    | Down                    |
+| `<leader>dk` | n    | Up                      |
+| `<leader>dl` | n    | Run Last                |
+| `<leader>dO` | n    | Step Over               |
+| `<leader>do` | n    | Step Out                |
+| `<leader>dP` | n    | Pause                   |
+| `<leader>dr` | n    | Toggle REPL             |
+| `<leader>ds` | n    | Session                 |
+| `<leader>dt` | n    | Terminate               |
+| `<leader>du` | n    | Dap UI                  |
+| `<leader>dw` | n    | Widgets                 |
+
+### `<leader>f` File / find
+
+| Keys         | Mode | Description                 |
+| ------------ | ---- | --------------------------- |
+| `<leader>fB` | n    | Buffers (all)               |
+| `<leader>fb` | n    | Buffers                     |
+| `<leader>fc` | n    | Find Config File            |
+| `<leader>fE` | n    | Explorer NeoTree (cwd)      |
+| `<leader>fe` | n    | Explorer NeoTree (Root Dir) |
+| `<leader>fF` | n    | Find Files (cwd)            |
+| `<leader>ff` | n    | Find Files (Root Dir)       |
+| `<leader>fg` | n    | Find Files (git-files)      |
+| `<leader>fn` | n    | New File                    |
+| `<leader>fR` | n    | Recent (cwd)                |
+| `<leader>fr` | n    | Recent                      |
+| `<leader>fT` | n    | Terminal (cwd)              |
+| `<leader>ft` | n    | Terminal (Root Dir)         |
+
+### `<leader>g` Git
+
+| Keys          | Mode | Description                  |
+| ------------- | ---- | ---------------------------- |
+| `<leader>gB`  | n, x | Git Browse (open)            |
+| `<leader>gb`  | n    | Git Blame Line               |
+| `<leader>gc`  | n    | Commits                      |
+| `<leader>gD`  | n    | Diff View File History       |
+| `<leader>gd`  | n    | Diff View (working tree)     |
+| `<leader>ge`  | n    | Git Explorer                 |
+| `<leader>gf`  | n    | Lazygit Current File History |
+| `<leader>gG`  | n    | Lazygit (cwd)                |
+| `<leader>gg`  | n    | Lazygit (Root Dir)           |
+| `<leader>ghB` | n    | Blame Buffer                 |
+| `<leader>ghb` | n    | Blame Line                   |
+| `<leader>ghD` | n    | Diff This ~                  |
+| `<leader>ghd` | n    | Diff This                    |
+| `<leader>ghp` | n    | Preview Hunk Inline          |
+| `<leader>ghR` | n    | Reset Buffer                 |
+| `<leader>ghr` | n, x | Reset Hunk                   |
+| `<leader>ghS` | n    | Stage Buffer                 |
+| `<leader>ghs` | n, x | Stage Hunk                   |
+| `<leader>ghu` | n    | Undo Stage Hunk              |
+| `<leader>gL`  | n    | Lazygit Log (cwd)            |
+| `<leader>gl`  | n    | Lazygit Log                  |
+| `<leader>gq`  | n    | Close Diff View              |
+| `<leader>gs`  | n    | Status                       |
+| `<leader>gY`  | n, x | Git Browse (copy)            |
+
+### `<leader>l` Launch (terminal apps, not in LazyVim)
 
 | Keys         | Mode | Description              |
 | ------------ | ---- | ------------------------ |
-| `<leader>uh` | n    | Inlay hints              |
-| `<leader>ul` | n    | Diagnostic virtual lines |
-| `<leader>uw` | n    | Wrap                     |
-| `<leader>us` | n    | Spell                    |
-| `<leader>ub` | n    | Line blame               |
-| `<leader>uu` | n    | Undotree                 |
-| `<leader>uk` | n    | Showkeys                 |
-| `<leader>uC` | n    | Colorscheme with preview |
+| `<leader>lc` | n    | Cmus (music)             |
+| `<leader>ld` | n    | Lazydocker               |
+| `<leader>lg` | n    | Lazygit                  |
+| `<leader>lh` | n    | Btop (processes)         |
+| `<leader>lr` | n    | Rainfrog (databases)     |
+| `<leader>ls` | n    | Serpl (search / replace) |
+| `<leader>lt` | n    | Terminal                 |
+
+### `<leader>q` Quit / session
+
+| Keys         | Mode | Description                   |
+| ------------ | ---- | ----------------------------- |
+| `<leader>qd` | n    | Don't save this session       |
+| `<leader>ql` | n    | Restore last session          |
+| `<leader>qq` | n    | Quit All                      |
+| `<leader>qS` | n    | Select Session                |
+| `<leader>qs` | n    | Restore session (current dir) |
+
+### `<leader>s` Search
+
+| Keys         | Mode | Description             |
+| ------------ | ---- | ----------------------- |
+| `<leader>s"` | n    | Registers               |
+| `<leader>s/` | n    | Search History          |
+| `<leader>sa` | n    | Auto Commands           |
+| `<leader>sb` | n    | Buffer                  |
+| `<leader>sC` | n    | Commands                |
+| `<leader>sc` | n    | Command History         |
+| `<leader>sD` | n    | Workspace Diagnostics   |
+| `<leader>sd` | n    | Document Diagnostics    |
+| `<leader>sG` | n    | Grep (cwd)              |
+| `<leader>sg` | n    | Grep (Root Dir)         |
+| `<leader>sH` | n    | Search Highlight Groups |
+| `<leader>sh` | n    | Help Pages              |
+| `<leader>sj` | n    | Jumplist                |
+| `<leader>sk` | n    | Key Maps                |
+| `<leader>sl` | n    | Location List           |
+| `<leader>sM` | n    | Man Pages               |
+| `<leader>sm` | n    | Jump to Mark            |
+| `<leader>so` | n    | Options                 |
+| `<leader>sq` | n    | Quickfix List           |
+| `<leader>sR` | n    | Resume                  |
+| `<leader>sS` | n    | Goto Symbol (Workspace) |
+| `<leader>ss` | n    | Goto Symbol             |
+| `<leader>su` | n    | Undotree                |
+| `<leader>sW` | n    | Word (cwd)              |
+| `<leader>sW` | x    | Selection (cwd)         |
+| `<leader>sw` | n    | Word (Root Dir)         |
+| `<leader>sw` | x    | Selection (Root Dir)    |
+
+### `<leader>t` Test
+
+| Keys         | Mode | Description         |
+| ------------ | ---- | ------------------- |
+| `<leader>tC` | n    | Coverage summary    |
+| `<leader>tc` | n    | Toggle coverage     |
+| `<leader>td` | n    | Debug Nearest       |
+| `<leader>tl` | n    | Run Last            |
+| `<leader>tO` | n    | Toggle Output Panel |
+| `<leader>to` | n    | Show Output         |
+| `<leader>tr` | n    | Run Nearest         |
+| `<leader>tS` | n    | Stop                |
+| `<leader>ts` | n    | Toggle Summary      |
+| `<leader>tT` | n    | Run All Test Files  |
+| `<leader>tt` | n    | Run File            |
+| `<leader>tw` | n    | Toggle Watch        |
+
+### `<leader>u` UI toggles
+
+| Keys         | Mode | Description                           |
+| ------------ | ---- | ------------------------------------- |
+| `<leader>uA` | n    | Toggle Tabline                        |
+| `<leader>uB` | n    | Toggle Line Blame                     |
+| `<leader>ub` | n    | Toggle Dark Background                |
+| `<leader>uC` | n    | Colorscheme with Preview              |
+| `<leader>uc` | n    | Toggle Conceal Level                  |
+| `<leader>ud` | n    | Toggle Diagnostics                    |
+| `<leader>uF` | n    | Toggle Auto Format (Buffer)           |
+| `<leader>uf` | n    | Toggle Auto Format (Global)           |
+| `<leader>uG` | n    | Toggle Git Signs                      |
+| `<leader>uh` | n    | Toggle Inlay Hints                    |
+| `<leader>uI` | n    | Inspect Tree                          |
+| `<leader>ui` | n    | Inspect Pos                           |
+| `<leader>uk` | n    | Showkeys                              |
+| `<leader>uL` | n    | Toggle Relative Number                |
+| `<leader>ul` | n    | Toggle Line Numbers                   |
+| `<leader>ur` | n    | Redraw / Clear hlsearch / Diff Update |
+| `<leader>us` | n    | Toggle Spelling                       |
+| `<leader>uT` | n    | Toggle Treesitter Highlight           |
+| `<leader>uv` | n    | Toggle Diagnostic Virtual Lines       |
+| `<leader>uw` | n    | Toggle Wrap                           |
+| `<leader>uZ` | n    | Zoom Window                           |
 
 ### `<leader>w` Windows
 
-| Keys        | Mode | Description                                     |
-| ----------- | ---- | ----------------------------------------------- |
-| `<leader>w` | n    | Proxy to `<C-w>`: all window commands, labelled |
+| Keys         | Mode | Description   |
+| ------------ | ---- | ------------- |
+| `<leader>wd` | n    | Delete Window |
+| `<leader>wm` | n    | Zoom Window   |
 
-### `<leader>x` Trouble lists
+### `<leader>x` Diagnostics / quickfix
 
 | Keys         | Mode | Description                  |
 | ------------ | ---- | ---------------------------- |
+| `<leader>xL` | n    | Location List (Trouble)      |
+| `<leader>xl` | n    | Location List                |
+| `<leader>xQ` | n    | Quickfix List (Trouble)      |
+| `<leader>xq` | n    | Quickfix List                |
+| `<leader>xX` | n    | Buffer Diagnostics (Trouble) |
 | `<leader>xx` | n    | Diagnostics (Trouble)        |
-| `<leader>xX` | n    | Buffer diagnostics (Trouble) |
-| `<leader>xL` | n    | Location list (Trouble)      |
-| `<leader>xQ` | n    | Quickfix list (Trouble)      |
-| `]t` / `[t`  | n    | Next / previous Trouble item |
 
-### `gr` LSP
+### LSP (when a server is attached)
 
-Labels for Neovim's built-in LSP mappings (see `:help lsp-defaults`), plus a few custom ones.
-
-| Keys        | Mode | Description                |
-| ----------- | ---- | -------------------------- |
-| `gd`        | n    | Go to definition           |
-| `gD`        | n    | Go to declaration          |
-| `grn`       | n    | Rename                     |
-| `gra`       | n, x | Code action                |
-| `grr`       | n    | Go to references           |
-| `gri`       | n    | Go to implementation       |
-| `grt`       | n    | Go to type definition      |
-| `grx`       | n    | Run codelens               |
-| `gO`        | n    | Document symbols           |
-| `K`         | n    | Hover                      |
-| `]d` / `[d` | n    | Next / previous diagnostic |
+| Keys                | Mode | Description                                             |
+| ------------------- | ---- | ------------------------------------------------------- |
+| `gd`                | n    | Goto definition                                         |
+| `gr`                | n    | References                                              |
+| `gI`                | n    | Goto implementation                                     |
+| `gy`                | n    | Goto type definition                                    |
+| `gD`                | n    | Goto declaration                                        |
+| `K`                 | n    | Hover                                                   |
+| `gK` / `<C-k>`      | n, i | Signature help                                          |
+| `]]` / `[[`         | n    | Next / previous reference of the word (also `<A-n>/<A-p>`) |
+| `<leader>cR` (Rust) | n    | Rust code action (rustaceanvim)                         |
+| `<leader>dr` (Rust) | n    | Rust debuggables (rustaceanvim)                         |
 
 ### Other
 
-| Keys    | Mode    | Description                 |
-| ------- | ------- | --------------------------- |
-| `<Esc>` | n       | Clear search highlight      |
-| `jj`    | i       | Exit insert mode            |
-| `-`     | n       | Open parent directory (Oil) |
-| `s`     | n, x, o | Flash jump                  |
-| `S`     | n, x, o | Flash treesitter selection  |
-| `r`     | o       | Remote flash                |
-| `R`     | o, x    | Treesitter search           |
-| `<C-s>` | c       | Toggle flash in search      |
+| Keys                     | Mode    | Description                                     |
+| ------------------------ | ------- | ----------------------------------------------- |
+| `s` / `S`                | n, x, o | Leap forward / backward                         |
+| `gs`                     | n, x, o | Leap from windows                               |
+| `f` `F` `t` `T`          | n, x, o | Multi-line f/t with labels (flit)               |
+| `gza` / `gzd` / `gzr`    | n (x)   | Add / delete / replace surrounding              |
+| `]h` / `[h`, `]H` / `[H` | n       | Next / previous hunk, last / first hunk         |
+| `ih`                     | o, x    | Select hunk (text object)                       |
+| `]d` `[d` `]e` `[e` `]w` `[w` | n  | Next / previous diagnostic, error, warning      |
+| `]q` / `[q`              | n       | Next / previous Trouble or quickfix item        |
+| `<S-h>` / `<S-l>`, `[b` / `]b` | n | Previous / next buffer                          |
+| `[B` / `]B`              | n       | Move buffer left / right                        |
+| `<C-h/j/k/l>`            | n       | Go to the window on the left / below / above / right |
+| `<C-arrows>`             | n       | Resize window                                   |
+| `<A-j>` / `<A-k>`        | n, i, v | Move line(s) down / up                          |
+| `<C-s>`                  | n, i, x | Save file                                       |
+| `<C-/>`                  | n, t    | Toggle floating terminal (root dir)             |
+| `gco` / `gcO`            | n       | Add comment below / above                       |
+| `-`                      | n       | Open parent directory (Oil)                     |
+| `<Esc>`                  | n, i, s | Clear search highlight, stop snippet            |
+| `jj`                     | i       | Exit insert mode                                |
+
+In neo-tree: `l` open, `h` close node, `Y` copy path, `O` open with the system app, `P` toggle
+preview, `?` all mappings.
 
 Completion (blink.cmp `enter` preset): `<CR>` accept, `<C-n>` / `<C-p>` select, `<C-Space>` open,
 `<C-e>` close, `<Tab>` / `<S-Tab>` jump in snippets, `<C-b>` / `<C-f>` and `<C-d>` scroll docs,
