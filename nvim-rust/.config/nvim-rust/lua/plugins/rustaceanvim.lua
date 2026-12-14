@@ -16,9 +16,10 @@ vim.g.rustaceanvim = function()
 			capabilities = require("blink.cmp").get_lsp_capabilities({}, false),
 			default_settings = {
 				["rust-analyzer"] = {
+					-- clippy on save, with the lints of the project itself ([lints] / [workspace.lints]
+					-- in Cargo.toml, clippy.toml): no extra lint groups forced from here
 					check = {
 						command = "clippy",
-						extraArgs = { "--", "-W", "clippy::pedantic" },
 					},
 				},
 			},
