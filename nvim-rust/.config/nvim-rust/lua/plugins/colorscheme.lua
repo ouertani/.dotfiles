@@ -1,6 +1,6 @@
 -- Colorschemes (installed in pack.lua), with the options of the LazyVim config. The default is
--- catppuccin latte; the last one picked with <leader>uC is restored on startup. The picker also
--- lists Neovim's built-in colorschemes.
+-- gruvbox-material (dark, hard contrast); the last one picked with <leader>uC is restored on
+-- startup. The picker also lists Neovim's built-in colorschemes.
 -- Installed: catppuccin, tokyonight, kanagawa, rose-pine, gruvbox, gruvbox-material, nord,
 -- everforest, nightfox, onedarkpro, github, papercolor, vscode, quietlight, koda.
 
@@ -83,7 +83,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 })
 
 -- restore the last picked colorscheme
-local default = "catppuccin-latte"
+local default = "gruvbox-material"
 local state_file = vim.fn.stdpath("state") .. "/colorscheme"
 
 local saved = vim.uv.fs_stat(state_file) and vim.fn.readfile(state_file)[1]
