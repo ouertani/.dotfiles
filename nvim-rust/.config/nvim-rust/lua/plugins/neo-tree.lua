@@ -19,10 +19,15 @@ require("neo-tree").setup({
 		bind_to_cwd = false,
 		follow_current_file = { enabled = true },
 		use_libuv_file_watcher = true,
-		-- `nvim <dir>` opens the tree in place of the directory buffer
-		hijack_netrw_behavior = "open_current",
+		-- `:e <dir>` shows the directory in the tree on the right (the only tree, not a second one
+		-- in the current window); `nvim <dir>` shows the dashboard, see init.lua
+		hijack_netrw_behavior = "open_default",
+		-- show dotfiles and gitignored files, dimmed (instead of "(n hidden items)")
+		filtered_items = { visible = true },
 	},
 	window = {
+		-- on the right of the screen (LazyVim: left)
+		position = "right",
 		mappings = {
 			["l"] = "open",
 			["h"] = "close_node",
@@ -85,23 +90,5 @@ vim.api.nvim_create_autocmd("TermClose", {
 		if package.loaded["neo-tree.sources.git_status"] then
 			require("neo-tree.sources.git_status").refresh()
 		end
-	end,
-})
-
--- Open the explorer on the left at startup, keeping the focus on the dashboard or the file.
--- `nvim <dir>` already shows the tree in place of the directory (hijack_netrw_behavior).
--- On UIEnter, scheduled: after the snacks dashboard, which is only drawn in a single window.
-vim.api.nvim_create_autocmd("UIEnter", {
-	group = vim.api.nvim_create_augroup("UserNeoTreeStart", {}),
-	desc = "Open neo-tree on startup",
-	once = true,
-	callback = function()
-		local arg = vim.fn.argv(0)
-		if arg ~= "" and vim.fn.isdirectory(arg) == 1 then
-			return
-		end
-		vim.schedule(function()
-			require("neo-tree.command").execute({ action = "show" })
-		end)
 	end,
 })

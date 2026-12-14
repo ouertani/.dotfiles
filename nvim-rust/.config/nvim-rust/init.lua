@@ -22,6 +22,19 @@ vim.opt.termguicolors = true
 -- yes
 vim.g.have_nerd_font = true
 
+-- `nvim <dir>`: start in that directory, on the dashboard, like a plain `nvim` there. The
+-- directory buffer already exists (not loaded yet) while init.lua runs: replace it with an empty
+-- one, so neither the directory listing nor neo-tree take the window.
+if vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
+	local dir_buf = vim.api.nvim_get_current_buf()
+	vim.cmd.cd(vim.fn.fnameescape(vim.fn.argv(0)))
+	vim.cmd("silent! argdelete *")
+	vim.cmd.enew()
+	vim.api.nvim_buf_delete(dir_buf, { force = true })
+	-- snacks only opens the dashboard by itself in buffer 1 (see plugins/dashboard.lua)
+	vim.g.dashboard_on_start = true
+end
+
 -- files loaded from ~/.config/nvim/lua folder
 require("pack")
 require("remap")

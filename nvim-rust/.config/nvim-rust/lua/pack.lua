@@ -47,7 +47,7 @@ vim.pack.add({
 	gh("gbprod/nord.nvim"),
 	gh("folke/which-key.nvim"),
 	gh("nvim-lualine/lualine.nvim"),
-	gh("romgrk/barbar.nvim"),
+	gh("akinsho/bufferline.nvim"),
 	gh("Bekaboo/dropbar.nvim"),
 	gh("folke/snacks.nvim"), -- dashboard only
 	gh("karb94/neoscroll.nvim"),
@@ -105,11 +105,10 @@ vim.pack.add({
 -- Plugin configs, in lua/plugins/. Order matters: the colorschemes first, mason (lspconfig)
 -- before mason-nvim-dap (debug), treesitter before the plugins using its parsers.
 for _, name in ipairs({
-	"catppuccin",
 	"colorscheme",
 	"which-key",
 	"lualine",
-	"barbar",
+	"bufferline",
 	"init", -- dropbar, render-markdown
 	"dashboard",
 	"neoscroll",

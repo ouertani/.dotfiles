@@ -59,3 +59,13 @@ require("snacks").setup({
 		},
 	},
 })
+
+-- `nvim <dir>` (see init.lua): open the dashboard in the empty buffer that replaced the directory
+if vim.g.dashboard_on_start then
+	vim.api.nvim_create_autocmd("UIEnter", {
+		once = true,
+		callback = function()
+			Snacks.dashboard.open({ buf = vim.api.nvim_get_current_buf(), win = vim.api.nvim_get_current_win() })
+		end,
+	})
+end
