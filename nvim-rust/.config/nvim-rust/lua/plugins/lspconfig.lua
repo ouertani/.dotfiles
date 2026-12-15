@@ -151,3 +151,29 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end, "Prev Reference")
 	end,
 })
+
+-- LSP progress (e.g. rust-analyzer "Indexing", "cargo clippy"): Neovim only fires LspProgress,
+-- it shows nothing by itself. Turn each update into a progress message (`:help LspProgress`),
+-- shown in the ui2 msg window (bottom right, see init.lua) and updated in place via its id.
+vim.api.nvim_create_autocmd("LspProgress", {
+	group = vim.api.nvim_create_augroup("UserLspProgress", {}),
+	callback = function(ev)
+		local value = ev.data.params.value
+		if type(value) ~= "table" then
+			return
+		end
+		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		local title = value.title or ""
+		if client then
+			title = ("%s: %s"):format(client.name, title)
+		end
+		vim.api.nvim_echo({ { value.message or (value.kind == "end" and "done" or "") } }, false, {
+			id = "lsp." .. ev.data.client_id .. "." .. tostring(ev.data.params.token),
+			kind = "progress",
+			source = "vim.lsp",
+			title = title,
+			status = value.kind ~= "end" and "running" or "success",
+			percent = value.percentage,
+		})
+	end,
+})
