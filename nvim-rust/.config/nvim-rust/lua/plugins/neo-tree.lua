@@ -4,9 +4,10 @@ local root = require("util").root
 
 require("neo-tree").setup({
 	sources = { "filesystem", "buffers", "git_status" },
-	-- add / rename / delete prompts on the command line at the bottom (vim.ui.input), not in a
-	-- bordered popup
-	use_popups_for_input = false,
+	-- add / rename / move / delete prompts in a bordered nui popup next to the tree, not on the
+	-- command line at the bottom
+	use_popups_for_input = true,
+	popup_border_style = "rounded",
 	open_files_do_not_replace_types = { "terminal", "Trouble", "trouble", "qf", "Outline" },
 	filesystem = {
 		bind_to_cwd = false,

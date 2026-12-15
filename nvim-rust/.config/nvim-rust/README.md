@@ -5,7 +5,47 @@ Requires Neovim 0.13. `<leader>` is `<Space>`.
 Plugins are managed with the built-in [vim.pack](https://neovim.io/doc/user/pack.html#vim.pack):
 they are all declared in [pack.lua](lua/pack.lua) (with the build steps), and each one is set up
 in its own file in `lua/plugins/`, loaded in order from `pack.lua`. Versions are locked in
-`nvim-pack-lock.json`. Update with `:packupdate` (dashboard `u`), remove with `:packdel name`.
+`nvim-pack-lock.json`. Update with `:packupdate` (dashboard `u`), remove with `:packdel name`, see
+[Updating plugins](#updating-plugins).
+
+## Updating plugins
+
+The built-in `vim.pack` commands (`:help vim.pack`), nothing to install.
+
+| Command                                   | What it does                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------- |
+| `:packupdate` (dashboard `u`)             | Fetch updates of all plugins and open a review tab (changelog of each plugin)    |
+| `:packupdate name1 name2`                 | Same, only for these plugins (names as in `pack.lua`, e.g. `blink.cmp`)          |
+| `:packupdate ++offline`                   | Review tab without downloading: browse installed plugins and their revisions     |
+| `:packupdate ++lockfile`                  | Put every plugin at the revision of `nvim-pack-lock.json` (after a `git pull`)   |
+| `:packdel name`                           | Delete a plugin from disk (remove it from `pack.lua` first, then `:restart`)     |
+| `:packdel ++all`                          | Delete every installed plugin that `pack.lua` no longer lists                    |
+| `:checkhealth vim.pack`                   | Check for problems (lockfile, git, broken installs)                              |
+| `:restart` (or `ZR`)                      | Restart Neovim to load the updated plugin code                                   |
+
+**Update everything:**
+
+1. `:packupdate`: a new tab lists each plugin with pending commits (`]]` / `[[` jump between
+   plugins, `gO` lists them).
+2. Review, then `:write` to apply all the updates, or `:quit` to discard them.
+3. `:restart` to use the new code.
+4. Commit `nvim-pack-lock.json` (it holds the new revisions).
+
+The `PackChanged` autocmd in [pack.lua](lua/pack.lua) runs the build steps on update:
+`:TSUpdate` for the treesitter parsers, `make` for telescope-fzf-native.
+
+**Undo an update:** `git checkout HEAD -- nvim-pack-lock.json`, `:restart`, then
+`:packupdate ++offline ++lockfile name` (no `name`: all plugins) and `:write`.
+
+**Pin a plugin:** set its `version` in `pack.lua` to the `rev` from `nvim-pack-lock.json` (or a
+tag / branch / `vim.version.range()`), then `:restart`. Give it back a branch or range to
+unpin. After changing `version`, run `:packupdate name ++offline` to switch to it.
+
+**Other machine:** `git pull`, `:restart` (installs new plugins at the locked revision), then
+`:packupdate ++lockfile` and `:write`.
+
+**Tools installed by mason** (LSP servers, codelldb, linters, formatters) are separate:
+`:Mason` (`<leader>cm`), then `U` updates all of them; `:MasonUpdate` refreshes the registry.
 
 ## Neovim 0.13 features used
 
