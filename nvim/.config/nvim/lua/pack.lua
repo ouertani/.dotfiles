@@ -91,6 +91,7 @@ vim.pack.add({
 	gh("neovim/nvim-lspconfig"),
 	gh("b0o/schemastore.nvim"),
 	gh("mrcjkb/rustaceanvim"),
+	gh("Saecki/crates.nvim"), -- Cargo.toml
 	gh("stevearc/conform.nvim"),
 	gh("mfussenegger/nvim-lint"),
 
@@ -138,6 +139,7 @@ for _, name in ipairs({
 	"claudecode",
 	"lspconfig",
 	"rustaceanvim",
+	"crates",
 	"conform",
 	"lint",
 	"telescope",

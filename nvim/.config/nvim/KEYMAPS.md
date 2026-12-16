@@ -283,7 +283,7 @@ This file is generated from the live config (leader keys) and kept by hand for t
 | `gI`                | n    | Goto implementation                              |
 | `gy`                | n    | Goto type definition                             |
 | `gD`                | n    | Goto declaration                                 |
-| `K`                 | n    | Hover documentation                              |
+| `K`                 | n    | Hover documentation (crate popup in Cargo.toml)  |
 | `gK`                | n    | Signature help                                   |
 | `<C-k>`             | i    | Signature help                                   |
 | `]]` / `[[`         | n    | Next / previous reference of the word under the cursor |

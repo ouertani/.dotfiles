@@ -75,6 +75,7 @@ require("mason-lspconfig").setup({
 		"lua_ls",
 		"ltex_plus",
 		"rust_analyzer",
+		"taplo",
 		"yamlls",
 	},
 	-- calls vim.lsp.enable() for all installed servers, except rust_analyzer: rustaceanvim
@@ -104,8 +105,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			builtin.lsp_type_definitions({ reuse_win = true })
 		end, "Goto T[y]pe Definition")
 		map("n", "gD", vim.lsp.buf.declaration, "Goto Declaration")
+		-- in Cargo.toml: the crates.nvim popup on a crate (versions, features...), like LazyVim
 		map("n", "K", function()
-			vim.lsp.buf.hover()
+			if vim.fn.expand("%:t") == "Cargo.toml" and require("crates").popup_available() then
+				require("crates").show_popup()
+			else
+				vim.lsp.buf.hover()
+			end
 		end, "Hover")
 		map("n", "gK", function()
 			vim.lsp.buf.signature_help()
