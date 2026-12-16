@@ -45,6 +45,32 @@ vim.filetype.add({
 	},
 })
 
+-- yaml sub-filetypes listed by yamlls, helm_ls and docker_compose_language_service (as in
+-- LazyVim): without them :checkhealth vim.lsp warns about unknown filetypes. They stay yaml for
+-- treesitter; conform and nvim-lint split dotted filetypes, so the yaml tools still run.
+local function helm_values(path)
+	if vim.fs.root(path, "Chart.yaml") then
+		return "yaml.helm-values"
+	end
+end
+vim.filetype.add({
+	-- a filetype only returned by a function is "unknown" to :checkhealth vim.lsp: this static
+	-- extension (unused in practice) declares yaml.helm-values
+	extension = { ["helm-values"] = "yaml.helm-values" },
+	filename = {
+		["docker-compose.yml"] = "yaml.docker-compose",
+		["docker-compose.yaml"] = "yaml.docker-compose",
+		["compose.yml"] = "yaml.docker-compose",
+		["compose.yaml"] = "yaml.docker-compose",
+		[".gitlab-ci.yml"] = "yaml.gitlab",
+		[".gitlab-ci.yaml"] = "yaml.gitlab",
+	},
+	pattern = {
+		[".*/values.*%.ya?ml"] = helm_values,
+	},
+})
+vim.treesitter.language.register("yaml", { "yaml.docker-compose", "yaml.gitlab", "yaml.helm-values" })
+
 -- no dedicated mdx parser: highlight .mdx files with the markdown parser
 vim.filetype.add({ extension = { mdx = "mdx" } })
 vim.treesitter.language.register("markdown", "mdx")

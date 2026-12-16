@@ -40,6 +40,13 @@ vim.g.loaded_nvim_dir_plugin = true
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+-- remote plugin providers: no plugin here uses them (all Lua), off so :checkhealth does not warn
+-- about the missing neovim npm / perl / python / ruby packages
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 -- optionally enable 24-bit colour
 vim.opt.termguicolors = true
 

@@ -20,6 +20,13 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			if result.code ~= 0 then
 				vim.notify("telescope-fzf-native: make failed\n" .. (result.stderr or ""), vim.log.levels.ERROR)
 			end
+		elseif name == "markdown-preview.nvim" then
+			-- the plugin's build.lua downloads the server binary matching the plugin version
+			vim.cmd.packadd("markdown-preview.nvim")
+			local ok, err = pcall(dofile, ev.data.path .. "/build.lua")
+			if not ok then
+				vim.notify(err, vim.log.levels.ERROR)
+			end
 		elseif name == "nvim-treesitter" and kind == "update" then
 			if not ev.data.active then
 				vim.cmd.packadd("nvim-treesitter")
@@ -102,8 +109,6 @@ vim.pack.add({
 	gh("rcarriga/nvim-dap-ui"),
 	gh("jay-babu/mason-nvim-dap.nvim"),
 	gh("nvim-neotest/neotest"),
-	gh("nvim-neotest/neotest-jest"),
-	gh("marilari88/neotest-vitest"),
 	gh("andythigpen/nvim-coverage"),
 
 	-- markdown

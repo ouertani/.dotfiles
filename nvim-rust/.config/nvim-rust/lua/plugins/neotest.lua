@@ -1,25 +1,5 @@
 require("neotest").setup({
 	adapters = {
-		require("neotest-jest")({
-			jestCommand = "npx jest",
-			-- The default lookup calls vim.fn.glob() inside an async task, which fails with
-			-- E5560 ("must not be called in a fast event") when running a whole file.
-			-- vim.fs.root / vim.uv are safe there.
-			jestConfigFile = function(file_path)
-				local names = { "jest.config.ts", "jest.config.js", "jest.config.mjs", "jest.config.cjs" }
-				local root = vim.fs.root(file_path, names)
-				if not root then
-					return nil
-				end
-				for _, name in ipairs(names) do
-					local config = root .. "/" .. name
-					if vim.uv.fs_stat(config) then
-						return config
-					end
-				end
-			end,
-		}),
-		require("neotest-vitest")({}),
 		-- Rust tests through rust-analyzer runnables (neotest-rust is archived)
 		require("rustaceanvim.neotest"),
 	},

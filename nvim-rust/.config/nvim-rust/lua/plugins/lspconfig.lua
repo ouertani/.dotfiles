@@ -50,16 +50,6 @@ vim.lsp.config("jsonls", {
 	},
 })
 
--- The eslint LSP is the only ESLint source (nvim-lint only runs oxlint for js/ts).
--- Run ESLint from the project root (workspace folder) instead of the nearest package.json
--- ("auto"): in monorepos, a root flat config with paths like `projects/x/tsconfig.json`
--- otherwise fails with "Parsing error: Cannot read file".
-vim.lsp.config("eslint", {
-	settings = {
-		workingDirectory = { mode = "location" },
-	},
-})
-
 -- rust_analyzer is set up by rustaceanvim (rustaceanvim.lua), not here.
 
 require("mason").setup()
@@ -80,7 +70,6 @@ registry.refresh(function()
 end)
 require("mason-lspconfig").setup({
 	ensure_installed = {
-		"eslint",
 		"helm_ls",
 		"jsonls",
 		"lua_ls",
