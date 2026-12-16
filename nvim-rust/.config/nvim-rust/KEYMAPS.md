@@ -170,15 +170,10 @@ This file is generated from the live config (leader keys) and kept by hand for t
 
 ## `<leader>l` Launch terminal apps
 
-| Keys         | Mode | Description              |
-| ------------ | ---- | ------------------------ |
-| `<leader>lc` | n    | Cmus (music)             |
-| `<leader>ld` | n    | Lazydocker               |
-| `<leader>lg` | n    | Lazygit                  |
-| `<leader>lh` | n    | Btop (processes)         |
-| `<leader>lr` | n    | Rainfrog (databases)     |
-| `<leader>ls` | n    | Serpl (search / replace) |
-| `<leader>lt` | n    | Terminal                 |
+| Keys         | Mode | Description |
+| ------------ | ---- | ----------- |
+| `<leader>lg` | n    | Lazygit     |
+| `<leader>lt` | n    | Terminal    |
 
 ## `<leader>q` Quit
 

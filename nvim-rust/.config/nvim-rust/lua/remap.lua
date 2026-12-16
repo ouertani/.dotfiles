@@ -241,11 +241,6 @@ map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 local launchers = {
 	{ "t", "", "Terminal" },
 	{ "g", "lazygit", "Lazygit" },
-	{ "d", "lazydocker", "Lazydocker" },
-	{ "r", "rainfrog", "Rainfrog (databases)" },
-	{ "s", "serpl", "Serpl (search / replace)" },
-	{ "h", "btop", "Btop (processes)" },
-	{ "c", "cmus ~/Musique", "Cmus (music)" },
 }
 
 for _, launcher in ipairs(launchers) do
