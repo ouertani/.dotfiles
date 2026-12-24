@@ -2,6 +2,7 @@
 -- Requires the `tree-sitter` CLI to install parsers.
 local parsers = {
 	"bash",
+	"blood",
 	"c",
 	"css",
 	"csv",
@@ -27,6 +28,23 @@ local parsers = {
 	"markdown",
 	"markdown_inline",
 }
+
+-- Blood (https://blood-lang.org) is not in nvim-treesitter's list: use the official grammar.
+-- Must be registered before install(). Its indents.scm targets Zed, so queries/blood/indents.scm
+-- in this config replaces it.
+vim.filetype.add({ extension = { blood = "blood" } })
+vim.api.nvim_create_autocmd("User", {
+	group = vim.api.nvim_create_augroup("UserTreesitterParsers", {}),
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").blood = {
+			install_info = {
+				url = "https://github.com/anomalyco/tree-sitter-blood",
+				queries = "queries",
+			},
+		}
+	end,
+})
 
 require("nvim-treesitter").install(parsers)
 
