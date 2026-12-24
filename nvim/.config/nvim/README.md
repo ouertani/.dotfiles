@@ -47,6 +47,13 @@ unpin. After changing `version`, run `:packupdate name ++offline` to switch to i
 **Tools installed by mason** (LSP servers, codelldb, linters, formatters) are separate:
 `:Mason` (`<leader>cm`), then `U` updates all of them; `:MasonUpdate` refreshes the registry.
 
+**[Blood](https://blood-lang.org)** comes from its own toolchain: `blood lsp` is used when `blood`
+is in `$PATH` or in `~/.blood/bin` ([lspconfig.lua](lua/plugins/lspconfig.lua)), the parser is the
+official [tree-sitter-blood](https://github.com/anomalyco/tree-sitter-blood)
+([treesitter.lua](lua/plugins/treesitter.lua)), with its own
+[indent queries](queries/blood/indents.scm) and [buffer options](ftplugin/blood.lua). There is no
+formatter yet.
+
 ## Neovim 0.13 features used
 
 - [ui2](https://neovim.io/doc/user/lua.html#ui2) (built-in message and cmdline UI, replaces
