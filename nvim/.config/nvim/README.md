@@ -50,9 +50,12 @@ unpin. After changing `version`, run `:packupdate name ++offline` to switch to i
 **[Blood](https://blood-lang.org)** comes from its own toolchain: `blood lsp` is used when `blood`
 is in `$PATH` or in `~/.blood/bin` ([lspconfig.lua](lua/plugins/lspconfig.lua)), the parser is the
 official [tree-sitter-blood](https://github.com/anomalyco/tree-sitter-blood)
-([treesitter.lua](lua/plugins/treesitter.lua)), with its own
-[indent queries](queries/blood/indents.scm) and [buffer options](ftplugin/blood.lua). There is no
-formatter yet.
+([treesitter.lua](lua/plugins/treesitter.lua)), with its own [buffer options](ftplugin/blood.lua).
+The indentation ([indent/blood.lua](indent/blood.lua), [lua/blood/indent.lua](lua/blood/indent.lua))
+and the [highlight and fold queries](queries/blood) are unmodified copies from
+[editors/nvim](https://github.com/anomalyco/blood/tree/dev/editors/nvim) at `3edf82e` (2026-12-28):
+copy them again to update. `:TSUpdate` skips the Blood parser (no pinned revision): update it with
+`:TSInstall! blood`. There is no formatter yet.
 
 ## Neovim 0.13 features used
 
