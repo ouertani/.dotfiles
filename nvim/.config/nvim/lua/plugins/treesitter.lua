@@ -2,6 +2,7 @@
 -- Requires the `tree-sitter` CLI to install parsers.
 local parsers = {
 	"bash",
+	"blood",
 	"c",
 	"css",
 	"csv",
@@ -27,6 +28,22 @@ local parsers = {
 	"markdown",
 	"markdown_inline",
 }
+
+-- Blood (https://blood-lang.org) is not in nvim-treesitter's list: use the official grammar.
+-- Must be registered before install(). Its queries target Zed, so they are not installed: the ones
+-- for Neovim are in queries/blood.
+vim.filetype.add({ extension = { blood = "blood" } })
+vim.api.nvim_create_autocmd("User", {
+	group = vim.api.nvim_create_augroup("UserTreesitterParsers", {}),
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").blood = {
+			install_info = {
+				url = "https://github.com/anomalyco/tree-sitter-blood",
+			},
+		}
+	end,
+})
 
 require("nvim-treesitter").install(parsers)
 
@@ -96,7 +113,10 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 		-- 0.13: expr options take Lua functions (called without arguments, line in v:lnum)
-		vim.bo[ev.buf].indentexpr = require("nvim-treesitter").indentexpr
+		-- Blood has its own (indent/blood.lua), which also works in unfinished code
+		if ev.match ~= "blood" then
+			vim.bo[ev.buf].indentexpr = require("nvim-treesitter").indentexpr
+		end
 		set_folds(ev.buf)
 		-- keep regex highlighting along treesitter for markdown
 		if ev.match == "markdown" or ev.match == "mdx" then

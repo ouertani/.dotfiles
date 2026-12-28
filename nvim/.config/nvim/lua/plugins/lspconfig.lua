@@ -50,6 +50,22 @@ vim.lsp.config("jsonls", {
 	},
 })
 
+-- Blood: the server is part of the toolchain (`blood lsp`), not in mason nor nvim-lspconfig.
+-- Falls back to the installer's default location when `blood` is not in $PATH.
+local blood = vim.fn.exepath("blood")
+if blood == "" then
+	blood = vim.fn.expand("~/.blood/bin/blood")
+end
+if vim.fn.executable(blood) == 1 then
+	vim.lsp.config("blood", {
+		cmd = { blood, "lsp" },
+		filetypes = { "blood" },
+		-- the workspace root first, then the package, then the git repository
+		root_markers = { "workspace.blood", "package.blood", ".git" },
+	})
+	vim.lsp.enable("blood")
+end
+
 -- rust_analyzer is set up by rustaceanvim (rustaceanvim.lua), not here.
 
 require("mason").setup()
